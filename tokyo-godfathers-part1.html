@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokyo Godfathers | Comprehension Test | Aii</title>
+<style>
+  :root{
+    --bg:#0f1626; --panel:#18223a; --panel2:#1f2b48; --ink:#eef2fb; --muted:#9fb0d0;
+    --accent:#e8b04a; --good:#4fc98a; --bad:#ef6a6a; --line:#2c3a5e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background-image:radial-gradient(2px 2px at 10% 20%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 70% 10%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 60%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 25% 90%,#fff7 50%,transparent 51%);
+    background-size:300px 300px;opacity:.5}
+  .wrap{max-width:760px;margin:0 auto;padding:18px 14px 80px;position:relative}
+  header{text-align:center;padding:18px 10px 8px}
+  .school{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{margin:6px 0 4px;font-size:1.7rem}
+  .sub{color:var(--muted);font-size:.95rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+  .card h2{margin:0 0 4px;font-size:1.15rem;color:var(--accent)}
+  .card .hint{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+  label.field{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+  input[type=text],textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:1rem;font-family:inherit}
+  textarea{min-height:110px;resize:vertical}
+  .q{border-top:1px solid var(--line);padding:14px 0}
+  .q:first-of-type{border-top:none}
+  .qt{font-weight:600;margin-bottom:8px}
+  .qn{color:var(--accent);margin-right:6px}
+  .opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .opt input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--accent)}
+  .opt.sel{border-color:var(--accent)}
+  .opt.right{border-color:var(--good);background:#1d3a30}
+  .opt.wrong{border-color:var(--bad);background:#3d2228}
+  .tf{display:flex;gap:8px;flex-wrap:wrap}
+  .tf .opt{flex:1;min-width:110px;justify-content:center}
+  .seq-item{display:flex;align-items:center;gap:8px;padding:10px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+  .seq-item .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#1a1a1a;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+  .seq-item .txt{flex:1}
+  .seq-item button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:1.1rem;cursor:pointer}
+  .seq-item.right{border-color:var(--good);background:#1d3a30}
+  .seq-item.wrong{border-color:var(--bad);background:#3d2228}
+  .vrow{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center;margin:8px 0}
+  .vrow .w{font-weight:700}
+  .vrow.right select{border-color:var(--good)} .vrow.wrong select{border-color:var(--bad)}
+  @media(max-width:520px){.vrow{grid-template-columns:1fr}}
+  .btn{display:inline-block;padding:13px 20px;border-radius:12px;border:none;background:var(--accent);color:#1a1a1a;font-weight:700;font-size:1rem;cursor:pointer}
+  .btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .center{text-align:center}
+  .result{font-size:1.2rem;font-weight:700}
+  .fb{font-size:.88rem;margin-top:6px;color:var(--muted)}
+  .fb b.ok{color:var(--good)} .fb b.no{color:var(--bad)}
+  .marks{float:right;color:var(--muted);font-size:.85rem;font-weight:400}
+  .warn{color:var(--bad);font-size:.9rem;margin-top:8px}
+  #teacher{display:none}
+  .key li{margin:4px 0}
+  .small{font-size:.8rem;color:var(--muted)}
+  .locked .opt,.locked select,.locked button.mv,.locked textarea,.locked input{pointer-events:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div class="school">Aii Language Center</div>
+    <h1>Tokyo Godfathers</h1>
+    <div class="sub">Comprehension Test: the first 20 minutes only</div>
+  </header>
+
+  <div class="card">
+    <label class="field" for="sname">Full name</label>
+    <input type="text" id="sname" autocomplete="off" placeholder="Type your name">
+    <div style="height:10px"></div>
+    <label class="field" for="sclass">Class</label>
+    <input type="text" id="sclass" autocomplete="off" placeholder="e.g. 11b">
+  </div>
+
+  <div class="card" id="secA">
+    <h2>Part A: Multiple Choice <span class="marks">15 marks</span></h2>
+    <p class="hint">Choose the best answer for each question.</p>
+    <div id="mc"></div>
+  </div>
+
+  <div class="card" id="secB">
+    <h2>Part B: True or False <span class="marks">7 marks</span></h2>
+    <p class="hint">Decide if each statement matches what happens in the film.</p>
+    <div id="tf"></div>
+  </div>
+
+  <div class="card" id="secC">
+    <h2>Part C: Put the Events in Order <span class="marks">6 marks</span></h2>
+    <p class="hint">Use the arrows to move the events into the order they happen. Number 1 happens first.</p>
+    <div id="seq"></div>
+  </div>
+
+  <div class="card" id="secD">
+    <h2>Part D: Vocabulary in Context <span class="marks">6 marks</span></h2>
+    <p class="hint">Match each word from the film's story to its meaning. Each meaning is used once.</p>
+    <div id="voc"></div>
+  </div>
+
+  <div class="card" id="secE">
+    <h2>Part E: Written Answers <span class="marks">12 marks</span></h2>
+    <p class="hint">Write full sentences. Use details from the film. Your teacher will mark this part.</p>
+    <div id="wr"></div>
+  </div>
+
+  <div class="card center" id="submitCard">
+    <button class="btn" id="submitBtn">Submit my test</button>
+    <div class="warn" id="warn"></div>
+  </div>
+
+  <div class="card center" id="resultCard" style="display:none">
+    <div class="result" id="resultTxt"></div>
+    <p class="small">Parts A to D are marked automatically. Part E is marked by your teacher.</p>
+    <button class="btn" id="copyBtn">Copy my answers</button>
+    <p class="small" id="copyMsg">Paste them into Telegram and send them to your teacher.</p>
+    <textarea id="copyBox" readonly style="display:none;margin-top:10px"></textarea>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary class="small" style="cursor:pointer">Teacher</summary>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <input type="text" id="tpass" placeholder="Password" autocomplete="off">
+        <button class="btn alt" id="tbtn">Open</button>
+      </div>
+      <div id="teacher"></div>
+    </details>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---------- CONTENT ----------
+  // a = correct answer, d = distractors
+  var MC = [
+    {q:"When does the story take place?", a:"On Christmas Eve", d:["On New Year's Eve","On Christmas morning","On the first day of spring"]},
+    {q:"Why are Gin, Hana and Miyuki at the church at the start of the film?", a:"To get the free meal served afterwards", d:["To watch a friend perform in the play","To ask the priest for a warm place to sleep","To hide from the cold and the police"]},
+    {q:"What is surprising about the baby in the nativity play at the very beginning?", a:"It turns out to be a plastic doll", d:["It is crying through the whole play","It belongs to one of the homeless","It is dressed in a red Santa suit"]},
+    {q:"Why does Hana take the others to search through the garbage?", a:"She hid a present for Miyuki there", d:["She wants to find food for dinner","She heard a baby crying nearby","She lost her purse earlier that day"]},
+    {q:"Where exactly do they find the baby?", a:"In a pile of rubbish", d:["On the steps of the church","Inside a coin locker","At a busy train station"]},
+    {q:"What does the note left with the baby ask?", a:"That the finder takes good care of her", d:["That the finder calls the police at once","That the baby is taken to her grandmother","That nobody tries to find her parents"]},
+    {q:"Which object left with the baby might lead them to her parents?", a:"A small key", d:["A train ticket","A hospital bracelet","A phone number"]},
+    {q:"Why does Hana choose the name Kiyoko?", a:"It means pure child, which suits Christmas Eve", d:["It was the name written on the note in the bag","It is the name of the girl in the nativity play","It was the first name Miyuki suggested to her"]},
+    {q:"What does Gin want to do with the baby at first?", a:"Hand her over to the police", d:["Take her back to the church","Give her to Miyuki's family","Raise her as his own daughter"]},
+    {q:"How does Hana see the baby?", a:"As a gift sent to her by God", d:["As a burden she cannot afford","As a way to win back her old job","As a reason to go back home"]},
+    {q:"Which of the three is a teenager who has run away from home?", a:"Miyuki", d:["Hana","Gin","None of them"]},
+    {q:"Before living on the street, Hana used to work as...", a:"a drag queen performer", d:["a nurse in a hospital","a cook in a hotel kitchen","a teacher at a primary school"]},
+    {q:"What is Gin's most obvious personal problem in these scenes?", a:"He drinks too much alcohol", d:["He is too shy to speak to people","He has forgotten his own name","He refuses to eat any food"]},
+    {q:"The film opens with a fake baby and soon shows a real one. What is the most likely purpose of this?", a:"To contrast a perfect image with messy reality", d:["To make the audience laugh at the church volunteers","To prove that the homeless people dislike the church","To show that the children forgot the real baby"]},
+    {q:"By the end of the first twenty minutes, what plan do the three agree on?", a:"To look for the baby's parents themselves", d:["To leave Tokyo with the baby early the next day","To give the baby to a family at the church","To keep the baby a secret from everyone"]}
+  ];
+
+  var TF = [
+    {s:"The baby Jesus in the opening nativity play is a real baby.", a:false, why:"It is a doll. The real baby only appears later in the garbage."},
+    {s:"Gin, Hana and Miyuki share a comfortable apartment in the city.", a:false, why:"They are homeless and sleep in a makeshift shelter."},
+    {s:"Hana wants to give the baby to the police straight away.", a:false, why:"Gin suggests the police. Hana refuses."},
+    {s:"The baby is found on Christmas Eve.", a:true, why:"The whole opening takes place on Christmas Eve."},
+    {s:"Miyuki is the youngest of the three main characters.", a:true, why:"She is a teenage runaway."},
+    {s:"Someone left a written message with the baby.", a:true, why:"A note asks the finder to take good care of her."},
+    {s:"Gin is the one who gives the baby her name.", a:false, why:"Hana names her Kiyoko."}
+  ];
+
+  var SEQ = [
+    "Children perform a nativity play at the church.",
+    "The homeless people are given a Christmas meal.",
+    "Hana leads the others to look for a hidden present.",
+    "They hear crying and find a baby in the garbage.",
+    "Gin says they should take the baby to the police.",
+    "The three decide to search for the baby's parents."
+  ];
+
+  var VOC = [
+    {w:"abandoned", m:"left alone by the person who should look after it"},
+    {w:"makeshift", m:"built quickly from whatever materials are available"},
+    {w:"runaway", m:"a young person who has left home without permission"},
+    {w:"scavenge", m:"to search through rubbish for things you can use"},
+    {w:"nativity play", m:"a performance that tells the story of Jesus's birth"},
+    {w:"clue", m:"a piece of information that helps solve a mystery"}
+  ];
+
+  var WR = [
+    "Gin and Hana disagree about what to do with the baby. Explain both points of view, then say who you agree with and why. (4 marks)",
+    "Gin, Hana and Miyuki are not related, but in some ways they act like a family. Give two examples from the film that show this. (4 marks)",
+    "Using only what you have seen so far, what do you think the key could be for, and how might it help them? (4 marks)"
+  ];
+
+  var TPASS = "tinsel";
+
+  // ---------- HELPERS ----------
+  function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+  // ---------- BUILD MC ----------
+  var mcOrder = shuffle(MC.map(function(_,i){return i;}));
+  var mcBox = document.getElementById("mc");
+  var mcState = {};
+  mcOrder.forEach(function(qi,n){
+    var item = MC[qi];
+    var opts = shuffle([item.a].concat(item.d));
+    var q = el("div","q");
+    q.appendChild(el("div","qt",'<span class="qn">'+(n+1)+'.</span>'+esc(item.q)));
+    opts.forEach(function(o){
+      var lab = el("label","opt");
+      var inp = document.createElement("input"); inp.type="radio"; inp.name="mc"+qi; inp.value=o;
+      lab.appendChild(inp); lab.appendChild(el("span",null,esc(o)));
+      inp.addEventListener("change",function(){
+        mcState[qi]=o;
+        q.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");});
+        lab.classList.add("sel");
+      });
+      q.appendChild(lab);
+    });
+    q.dataset.qi = qi;
+    mcBox.appendChild(q);
+  });
+
+  // ---------- BUILD TF ----------
+  var tfOrder = shuffle(TF.map(function(_,i){return i;}));
+  var tfBox = document.getElementById("tf");
+  var tfState = {};
+  tfOrder.forEach(function(ti,n){
+    var item = TF[ti];
+    var q = el("div","q");
+    q.appendChild(el("div","qt",'<span class="qn">'+(n+1)+'.</span>'+esc(item.s)));
+    var row = el("div","tf");
+    ["True","False"].forEach(function(lbl){
+      var lab = el("label","opt");
+      var inp = document.createElement("input"); inp.type="radio"; inp.name="tf"+ti; inp.value=lbl;
+      lab.appendChild(inp); lab.appendChild(el("span",null,lbl));
+      inp.addEventListener("change",function(){
+        tfState[ti]=(lbl==="True");
+        row.querySelectorAll(".opt").forEach(function(x){x.classList.remove("sel");});
+        lab.classList.add("sel");
+      });
+      row.appendChild(lab);
+    });
+    q.appendChild(row);
+    q.dataset.ti = ti;
+    tfBox.appendChild(q);
+  });
+
+  // ---------- BUILD SEQ ----------
+  var seqBox = document.getElementById("seq");
+  var seqState = shuffle(SEQ.map(function(_,i){return i;}));
+  // make sure it does not start already solved
+  while(seqState.every(function(v,i){return v===i;})) seqState = shuffle(seqState);
+  function drawSeq(marked){
+    seqBox.innerHTML="";
+    seqState.forEach(function(si,pos){
+      var row = el("div","seq-item");
+      if(marked){ row.classList.add(si===pos?"right":"wrong"); }
+      row.appendChild(el("div","num",pos+1));
+      row.appendChild(el("div","txt",esc(SEQ[si])));
+      var up = el("button","mv","&#9650;"); up.setAttribute("aria-label","Move up");
+      var dn = el("button","mv","&#9660;"); dn.setAttribute("aria-label","Move down");
+      up.onclick=function(){ if(pos>0){var t=seqState[pos-1];seqState[pos-1]=si;seqState[pos]=t;drawSeq();} };
+      dn.onclick=function(){ if(pos<seqState.length-1){var t=seqState[pos+1];seqState[pos+1]=si;seqState[pos]=t;drawSeq();} };
+      row.appendChild(up); row.appendChild(dn);
+      seqBox.appendChild(row);
+    });
+  }
+  drawSeq();
+
+  // ---------- BUILD VOCAB ----------
+  var vocBox = document.getElementById("voc");
+  var vocOrder = shuffle(VOC.map(function(_,i){return i;}));
+  var defOrder = shuffle(VOC.map(function(_,i){return i;}));
+  vocOrder.forEach(function(vi){
+    var row = el("div","vrow");
+    row.appendChild(el("div","w",esc(VOC[vi].w)));
+    var sel = document.createElement("select");
+    sel.innerHTML = '<option value="">Choose a meaning...</option>' + defOrder.map(function(di){return '<option value="'+di+'">'+esc(VOC[di].m)+'</option>';}).join("");
+    sel.dataset.vi = vi;
+    row.appendChild(sel);
+    vocBox.appendChild(row);
+  });
+
+  // ---------- BUILD WRITTEN ----------
+  var wrBox = document.getElementById("wr");
+  WR.forEach(function(p,i){
+    var q = el("div","q");
+    q.appendChild(el("div","qt",'<span class="qn">'+(i+1)+'.</span>'+esc(p)));
+    var ta = document.createElement("textarea"); ta.id="wr"+i; ta.placeholder="Write your answer here";
+    q.appendChild(ta);
+    wrBox.appendChild(q);
+  });
+
+  // ---------- SUBMIT ----------
+  var submitted = false;
+  document.getElementById("submitBtn").onclick = function(){
+    if(submitted) return;
+    var warn = document.getElementById("warn");
+    var name = document.getElementById("sname").value.trim();
+    if(!name){ warn.textContent="Please type your name at the top first."; document.getElementById("sname").focus(); return; }
+    var missing = MC.length-Object.keys(mcState).length + TF.length-Object.keys(tfState).length;
+    var vocBlank = Array.prototype.filter.call(vocBox.querySelectorAll("select"),function(s){return !s.value;}).length;
+    if((missing+vocBlank)>0 && !warn.dataset.ok){
+      warn.textContent="You have "+(missing+vocBlank)+" unanswered question(s). Press Submit again if you are sure.";
+      warn.dataset.ok="1"; return;
+    }
+    submitted = true; warn.textContent="";
+    var lines = [];
+    var cls = document.getElementById("sclass").value.trim();
+    lines.push("TOKYO GODFATHERS TEST (first 20 minutes)");
+    lines.push("Name: "+name+(cls?"  |  Class: "+cls:""));
+
+    // MC
+    var mcScore=0;
+    mcBox.querySelectorAll(".q").forEach(function(q,n){
+      var qi=+q.dataset.qi, item=MC[qi], pick=mcState[qi];
+      if(pick===item.a) mcScore++;
+      q.querySelectorAll(".opt").forEach(function(lab){
+        var v=lab.querySelector("input").value;
+        if(v===item.a) lab.classList.add("right");
+        else if(v===pick) lab.classList.add("wrong");
+      });
+    });
+
+    // TF
+    var tfScore=0;
+    tfBox.querySelectorAll(".q").forEach(function(q){
+      var ti=+q.dataset.ti, item=TF[ti], pick=tfState[ti];
+      var ok = pick===item.a; if(ok) tfScore++;
+      q.querySelectorAll(".opt").forEach(function(lab){
+        var v=lab.querySelector("input").value==="True";
+        if(v===item.a) lab.classList.add("right");
+        else if(pick!==undefined && v===pick) lab.classList.add("wrong");
+      });
+      q.appendChild(el("div","fb",(ok?'<b class="ok">Correct.</b> ':'<b class="no">Answer: '+(item.a?"True":"False")+'.</b> ')+esc(item.why)));
+    });
+
+    // SEQ
+    var seqScore = seqState.filter(function(v,i){return v===i;}).length;
+    drawSeq(true);
+
+    // VOC
+    var vocScore=0;
+    vocBox.querySelectorAll(".vrow").forEach(function(row){
+      var sel=row.querySelector("select"), vi=+sel.dataset.vi;
+      var ok = sel.value!=="" && +sel.value===vi; if(ok) vocScore++;
+      row.classList.add(ok?"right":"wrong");
+      if(!ok) row.appendChild(el("div","fb",'<b class="no">Answer:</b> '+esc(VOC[vi].m)));
+    });
+
+    var total = mcScore+tfScore+seqScore+vocScore;
+    lines.push("");
+    lines.push("Part A Multiple choice: "+mcScore+"/15");
+    lines.push("Part B True/False: "+tfScore+"/7");
+    lines.push("Part C Order: "+seqScore+"/6");
+    lines.push("Part D Vocabulary: "+vocScore+"/6");
+    lines.push("AUTO TOTAL: "+total+"/34  (Part E marked by teacher, /12)");
+    lines.push("");
+    lines.push("PART E WRITTEN ANSWERS");
+    WR.forEach(function(p,i){
+      lines.push("");
+      lines.push((i+1)+". "+p);
+      lines.push(document.getElementById("wr"+i).value.trim() || "(no answer)");
+    });
+
+    document.getElementById("app").classList.add("locked");
+    document.getElementById("submitCard").style.display="none";
+    var rc=document.getElementById("resultCard"); rc.style.display="block";
+    document.getElementById("resultTxt").textContent = name+": "+total+" / 34";
+    var box=document.getElementById("copyBox"); box.value=lines.join("\n");
+    rc.scrollIntoView({behavior:"smooth",block:"center"});
+  };
+
+  document.getElementById("copyBtn").onclick = function(){
+    var box=document.getElementById("copyBox"), msg=document.getElementById("copyMsg");
+    var txt=box.value;
+    function fallback(){
+      box.style.display="block"; box.removeAttribute("readonly");
+      box.focus(); box.select(); box.setSelectionRange(0,txt.length);
+      var ok=false; try{ok=document.execCommand("copy");}catch(e){}
+      box.setAttribute("readonly","");
+      msg.textContent = ok ? "Copied. Paste it into Telegram and send it to your teacher." : "Press and hold the text below, choose Select All, then Copy.";
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(txt).then(function(){msg.textContent="Copied. Paste it into Telegram and send it to your teacher.";},fallback);
+    } else fallback();
+  };
+
+  // ---------- TEACHER KEY ----------
+  document.getElementById("tbtn").onclick = function(){
+    if(document.getElementById("tpass").value.trim().toLowerCase()!==TPASS) return;
+    var t=document.getElementById("teacher");
+    var h='<h3 style="color:var(--accent)">Answer key</h3><p class="small">Questions are shuffled for each student, so this key follows the original order.</p>';
+    h+='<b>Part A</b><ol class="key">'+MC.map(function(m){return '<li>'+esc(m.q)+'<br><b>'+esc(m.a)+'</b></li>';}).join("")+'</ol>';
+    h+='<b>Part B</b><ol class="key">'+TF.map(function(m){return '<li>'+esc(m.s)+' <b>'+(m.a?"True":"False")+'</b></li>';}).join("")+'</ol>';
+    h+='<b>Part C</b><ol class="key">'+SEQ.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ol>';
+    h+='<b>Part D</b><ul class="key">'+VOC.map(function(v){return '<li><b>'+esc(v.w)+'</b>: '+esc(v.m)+'</li>';}).join("")+'</ul>';
+    h+='<b>Part E guide (4 marks each)</b><ol class="key">'+
+      '<li>Gin wants the police to take her, since it is the sensible, legal choice. Hana refuses and sees the baby as a gift from God that she wants to protect. 1 mark per side, 2 marks for a clear opinion with a reason.</li>'+
+      '<li>Any two: they eat and sleep together, share what little they have, bicker but stay together, look out for each other, Hana hides a present for Miyuki. 2 marks per developed example.</li>'+
+      '<li>Reasonable guesses such as a coin locker or a door, with how it could reveal who the parents are. Reward logical reasoning, not a correct guess.</li></ol>';
+    t.innerHTML=h; t.style.display="block";
+  };
+})();
+</script>
+</body>
+</html>
