@@ -31,6 +31,9 @@ header .sub{color:var(--muted);font-size:.92rem}
 #nojs b{color:#8a4b00}
 #nojs a{color:var(--blue);font-weight:700;word-break:break-all}
 .js #nojs{display:none}
+.nojsnote{background:#fff4e5;border:1.5px solid var(--warn);border-radius:9px;padding:8px 10px;margin-top:8px;font-size:.9rem}
+.nojsnote a{color:var(--blue);font-weight:700;word-break:break-all}
+.js .nojsnote{display:none}
 label.f{display:block;font-weight:600;font-size:.92rem;margin:0 0 4px}
 input[type=text],textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
 textarea{min-height:260px;resize:vertical;line-height:1.6}
@@ -153,6 +156,7 @@ label.pr{display:block}
       <span class="wc" id="wc"><b>0</b> words · 0 paragraphs</span>
       <span class="row"><button class="btn sec sm" id="clearBtn">Clear</button><button class="btn" id="checkBtn">Check my writing</button></span>
     </div>
+    <div class="nojsnote">The Check button cannot work in this preview. Open the page in Safari or Chrome: <a href="https://jestcurses.github.io/aii-files/11a-writing-doctor.html">jestcurses.github.io/aii-files/11a-writing-doctor.html</a></div>
   </div>
   <div id="results"></div>
 </section>
@@ -162,6 +166,7 @@ label.pr{display:block}
   <div class="card">
     <h2>Sentence Clinic</h2>
     <p class="muted" style="margin:0">Write each sentence, then press Check. The Doctor tells you <b>what kind</b> of problem you have: Grammar, Ideas (meaning), Vocabulary, Coherence or Spelling and Punctuation. Items 1 to 8 and 12 are checked strictly: your sentence must match a correct answer word for word, and the Doctor shows which words are wrong, missing or in the wrong order. Items 9 to 11 are your own ideas, so they are checked for the key pattern only. Try again until it is correct. The model answer appears after 2 tries.</p>
+    <div class="nojsnote">The Check button cannot work in this preview. Open the page in Safari or Chrome: <a href="https://jestcurses.github.io/aii-files/11a-writing-doctor.html">jestcurses.github.io/aii-files/11a-writing-doctor.html</a></div>
     <div id="clinic"></div>
     <div class="summary" id="clinicSum"></div>
   </div>
@@ -176,6 +181,7 @@ label.pr{display:block}
     <label class="f" for="repairBox" style="margin-top:12px">Your corrected paragraph</label>
     <textarea id="repairBox" style="min-height:200px"></textarea>
     <div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn sec sm" id="repairReset">Start again</button><button class="btn" id="repairBtn">Check my repair</button></div>
+    <div class="nojsnote">The Check button cannot work in this preview. Open the page in Safari or Chrome: <a href="https://jestcurses.github.io/aii-files/11a-writing-doctor.html">jestcurses.github.io/aii-files/11a-writing-doctor.html</a></div>
     <div id="repairOut"></div>
   </div>
 </section>
@@ -826,7 +832,7 @@ var ADVICE = {
 
 $("checkBtn").addEventListener("click", function(){
   var t = $("essay").value;
-  if (words(t).length < 15){ $("results").innerHTML = "<div class='card'><b>Write a little more first.</b> The Doctor needs at least 15 words to check.</div>"; return; }
+  if (!t.trim()){ $("results").innerHTML = "<div class='card'><b>Write your essay in the box first.</b></div>"; return; }
   var R = analyzeEssay(t, cur); render(R);
   var hist = LS.get("hist", []); hist.push({d:new Date().toISOString().slice(0,16).replace("T"," "), p:cur, wc:R.wc, main:R.ranked[0], w:R.weight}); LS.set("hist", hist.slice(-20));
   $("results").scrollIntoView({behavior:"smooth", block:"start"});
