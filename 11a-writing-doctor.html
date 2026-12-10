@@ -161,7 +161,7 @@ label.pr{display:block}
 <section class="panel" id="tab-clinic">
   <div class="card">
     <h2>Sentence Clinic</h2>
-    <p class="muted" style="margin:0">Write each sentence, then press Check. The Doctor tells you <b>what kind</b> of problem you have: Grammar, Ideas (meaning), Vocabulary, Coherence or Spelling and Punctuation. Try again until it is correct. The model answer appears after 2 tries.</p>
+    <p class="muted" style="margin:0">Write each sentence, then press Check. The Doctor tells you <b>what kind</b> of problem you have: Grammar, Ideas (meaning), Vocabulary, Coherence or Spelling and Punctuation. Items 1 to 8 and 12 are checked strictly: your sentence must match a correct answer word for word, and the Doctor shows which words are wrong, missing or in the wrong order. Items 9 to 11 are your own ideas, so they are checked for the key pattern only. Try again until it is correct. The model answer appears after 2 tries.</p>
     <div id="clinic"></div>
     <div class="summary" id="clinicSum"></div>
   </div>
@@ -615,6 +615,7 @@ function estimateBand(wc, np, weight, score){
 var CLINIC = [
   {g:"Embedded questions", q:"Make this question polite. Start with \"Could you tell me\":", src:"Where is the nearest ATM?",
    model:"Could you tell me where the nearest ATM is?",
+   accept:[/^could you (please )?tell me where the (nearest|closest) (atm|cash machine)( machine)? is( please)?\?$/], models:["Could you tell me where the nearest ATM is?","Could you tell me where the closest ATM is?"],
    need:[{re:/^could you tell me\b/i, cat:"task", msg:"Start with \"Could you tell me\" as the instruction says."},
          {re:/\bwhere\b/i, cat:"ideas", msg:"Your sentence lost the question word \"where\", so the meaning changed."},
          {re:/\b(atm|cash machine)\b/i, cat:"ideas", msg:"Your sentence no longer asks about the ATM."},
@@ -624,6 +625,7 @@ var CLINIC = [
    end:"?"},
   {g:"Embedded questions", q:"Report this question. Start with \"I wonder\":", src:"Why did Dara leave the party early?",
    model:"I wonder why Dara left the party early.",
+   accept:[/^i wonder why dara left the party early\.$/, /^i wonder why dara left early\.$/], models:["I wonder why Dara left the party early.","I wonder why Dara left early."],
    need:[{re:/^i wonder\b/i, cat:"task", msg:"Start with \"I wonder\"."},
          {re:/\bwhy\b/i, cat:"ideas", msg:"Keep the question word \"why\", or the meaning changes."},
          {re:/\bdara\b/i, cat:"ideas", msg:"Who left? Dara is missing from your sentence."},
@@ -634,6 +636,7 @@ var CLINIC = [
    end:"."},
   {g:"Wish (past)", q:"Situation: You did not study for the last test, and you failed. Write a wish about it, starting with \"I wish\":", src:"",
    model:"I wish I had studied for the last test.",
+   accept:[/^i wish (that )?i had (studied|prepared|revised|reviewed)( more| harder| hard)?( for (the|my) (last )?(test|exam))?\.$/, /^i wish (that )?i had(n\'t| not) failed (the|my) (last )?(test|exam)\.$/], models:["I wish I had studied for the last test.","I wish I had studied for the test.","I wish I had studied harder for the test.","I wish I had studied harder.","I wish I had studied hard for the test.","I wish I had studied more.","I wish I had studied.","I wish I hadn\'t failed the last test."],
    need:[{re:/^i wish\b/i, cat:"task", msg:"Start with \"I wish\"."},
          {re:/\b(stud(y|ied)|prepar\w*|review\w*|revis\w*)\b/i, cat:"ideas", msg:"Your wish should be about studying (that is what you regret)."},
          {re:/\bwish\s+(that\s+)?i\s+had\s+(studied|prepared|reviewed|revised)\b/i, cat:"gram", msg:"A wish about the past needs had + past participle: I wish I HAD STUDIED."}],
@@ -645,6 +648,7 @@ var CLINIC = [
    alt:[/\bwish\s+(that\s+)?i\s+hadn'?t\s+failed\b/i, /\bwish\s+(that\s+)?i\s+had\s+not\s+failed\b/i]},
   {g:"Wish (present)", q:"Situation: You want to visit your grandmother in Siem Reap, but you do not have a car. Write a wish about the present, starting with \"I wish\":", src:"",
    model:"I wish I had a car.",
+   accept:[/^i wish (that )?i (had|owned) a car( so (that )?i could (visit|see) my grandmother( in siem reap)?)?\.$/, /^i wish (that )?i could drive( a car)?( to siem reap)?( to (visit|see) my grandmother)?\.$/], models:["I wish I had a car.","I wish I had a car so I could visit my grandmother.","I wish I could drive to Siem Reap."],
    need:[{re:/^i wish\b/i, cat:"task", msg:"Start with \"I wish\"."},
          {re:/\b(car|drive|could visit|could go|lived)\b/i, cat:"ideas", msg:"Your wish should connect to the situation (the car / visiting your grandmother)."},
          {re:/\bwish\s+(that\s+)?i\s+(had|owned|could|lived|were|didn't)\b/i, cat:"gram", msg:"A wish about the present uses the past simple: I wish I HAD a car / I wish I COULD drive."}],
@@ -652,6 +656,7 @@ var CLINIC = [
         {re:/\bwish\s+(that\s+)?i\s+had\s+had\b/i, cat:"gram", msg:"\"had had\" is a wish about the past. The situation is now, so use: I wish I had a car."}]},
   {g:"The passive", q:"Rewrite in the passive. Start with \"The bridge\":", src:"Workers built the new bridge in 2015.",
    model:"The bridge was built in 2015.",
+   accept:[/^the (new )?bridge was built (by (the )?workers )?in 2015( by (the )?workers)?\.$/], models:["The bridge was built in 2015.","The new bridge was built in 2015.","The new bridge was built by workers in 2015."],
    need:[{re:/^the (new )?bridge\b/i, cat:"task", msg:"Start with \"The bridge\"."},
          {re:/\b2015\b/, cat:"ideas", msg:"Do not lose information: the year 2015 is missing."},
          {re:/\bbridge\s+was\s+built\b/i, cat:"gram", msg:"Passive = be (in the right tense) + past participle: The bridge WAS BUILT."}],
@@ -661,6 +666,7 @@ var CLINIC = [
         {re:/\bbuilt\s+the\s+bridge\b|^workers/i, cat:"task", msg:"This is still active. In the passive, the bridge is the subject."}]},
   {g:"The passive", q:"Rewrite in the passive. Start with \"Khmer\":", src:"People speak Khmer in Cambodia.",
    model:"Khmer is spoken in Cambodia.",
+   accept:[/^khmer is spoken in cambodia\.$/], models:["Khmer is spoken in Cambodia."],
    need:[{re:/^khmer\b/i, cat:"task", msg:"Start with \"Khmer\"."},
          {re:/\bcambodia\b/i, cat:"ideas", msg:"Where? \"in Cambodia\" is missing."},
          {re:/\bkhmer\s+is\s+spoken\b/i, cat:"gram", msg:"Present passive = is / are + past participle: Khmer IS SPOKEN."}],
@@ -670,13 +676,16 @@ var CLINIC = [
         {re:/\bcambodia\b/, cat:"mech", msg:"Cambodia needs a capital C."}]},
   {g:"Each / every", q:"Finish the sentence with your own idea. Use the verb \"have\":", src:"Every student in my class ...",
    model:"Every student in my class has a smartphone.",
+   accept:[/^every student in my class has (a|an|the|his or her|their|some|many|lots of|a lot of|at least one|two|one|\d+) [a-z][a-z\'\- ]*\.$/], models:["Every student in my class has a smartphone."], nodiff:true,
    need:[{re:/^every student in my class\b/i, cat:"task", msg:"Start with \"Every student in my class\"."},
          {re:/\bclass\s+has\b/i, cat:"gram", msg:"\"Every student\" is singular, so use HAS."},
          {re:/\b(has|have)\s+\w+/i, cat:"ideas", msg:"What does every student have? Finish your idea."}],
    bad:[{re:/\bclass\s+(have|are)\b/i, cat:"gram", msg:"\"Every + singular noun\" takes a singular verb: has / is."},
-        {re:/\bevery\s+students\b/i, cat:"gram", msg:"After \"every\", the noun is singular: every student."}]},
+        {re:/\bevery\s+students\b/i, cat:"gram", msg:"After \"every\", the noun is singular: every student."},
+        {re:/\bhas\s+(smartphone|phone|laptop|computer|bicycle|bike|motorbike|car|bag|book|dictionary|tablet|uniform|notebook|pen|job|dream|idea)\b/i, cat:"gram", msg:"A singular countable noun needs a / an (or my, his...): has A smartphone."}]},
   {g:"Much / many", q:"Write a negative sentence about your city using \"there isn't\" + much / many + \"information\" or \"traffic\":", src:"",
    model:"There isn't much traffic in my neighborhood on Sunday mornings.",
+   accept:[/^there (isn\'t|is not|wasn\'t|was not) much (information|traffic) (in|on|at|about|near|around|during|for)\b[a-z0-9\'\- ,]*\.$/], models:["There isn\'t much traffic in my neighborhood on Sunday mornings.","There isn\'t much information about the bus routes in Phnom Penh."], nodiff:true,
    need:[{re:/\bthere\s+(isn'?t|is not|wasn'?t|was not)\b/i, cat:"task", msg:"Use \"there isn't\" as the instruction says."},
          {re:/\bmuch\s+(information|traffic)\b/i, cat:"gram", msg:"information and traffic are uncountable: use MUCH."},
          {re:/\b(in|on|at|about|near|around|during|for)\b\s+\w+/i, cat:"ideas", msg:"Add a place or time so the sentence has a clear idea (in my street, at night, about the old market...)."}],
@@ -706,28 +715,54 @@ var CLINIC = [
         {re:/\bmore\s+(quieter|cheaper|busier|bigger|safer)\b/i, cat:"gram", msg:"Double comparative: use quieter, not more quieter."}]},
   {g:"Money vocabulary", q:"Ask a friend politely for $10. Use \"lend\" or \"borrow\" correctly:", src:"",
    model:"Could you lend me ten dollars until Friday?",
+   accept:[/^(could|can|would) you (please )?lend me (\$10|10 dollars|ten dollars)( please)?( until [a-z]+| for [a-z ]+)?( please)?\?$/, /^(could|can|may) i (please )?borrow (\$10|10 dollars|ten dollars) from you( please)?( until [a-z]+| for [a-z ]+)?( please)?\?$/], models:["Could you lend me ten dollars?","Could you lend me ten dollars until Friday?","Could you lend me $10?","Could I borrow $10 from you?","Could I borrow $10 from you until Friday?"],
    need:[{re:/\b(lend|borrow)\b/i, cat:"task", msg:"Use \"lend\" or \"borrow\"."},
          {re:/\b(lend me|borrow\s+(\$?\w+\s+){1,3}from you)\b/i, cat:"vocab", msg:"lend = give: Could you LEND ME $10? borrow = take: Could I BORROW $10 FROM you?"},
          {re:/\?\s*$/, cat:"mech", msg:"A question ends with a question mark."}],
    bad:[{re:/\bborrow\s+me\b/i, cat:"vocab", msg:"\"borrow me\" is wrong. The friend LENDS; you BORROW. Could you lend me...? / Could I borrow ... from you?"},
         {re:/\blend\s+(\$?\w+\s+){0,3}from\b/i, cat:"vocab", msg:"You lend TO someone and borrow FROM someone."},
+        {re:/\b\d+\s*\$/, cat:"mech", msg:"Write the dollar sign BEFORE the number ($10), or write \"ten dollars\"."},
         {re:/^(give|lend|borrow)\b/i, cat:"flow", msg:"That sounds like an order. Be polite: Could you / Can I / Would you mind...?"}]}
 ];
 
+function normAns(a){ return a.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/\s+/g," ").replace(/\s+([?.!,])/g,"$1").trim(); }
+function toks(a){ return a.toLowerCase().replace(/[‘’]/g,"'").match(/[a-z0-9$']+/g) || []; }
+function lcsLen(a, b){ var m = [], i, j; for (i = 0; i <= a.length; i++){ m.push([]); for (j = 0; j <= b.length; j++) m[i][j] = (i && j) ? (a[i-1]===b[j-1] ? m[i-1][j-1]+1 : Math.max(m[i-1][j], m[i][j-1])) : 0; } return m[a.length][b.length]; }
+/* compare the answer word by word with the closest accepted answer */
+function diffModel(answer, models, skipVerbs){
+  var A = toks(answer), best = null;
+  models.forEach(function(md){ var M = toks(md), sc = lcsLen(A, M) * 2 - A.length - M.length; if (!best || sc > best.sc) best = {sc:sc, M:M, md:md}; });
+  var M = best.M, out = [];
+  var extra = A.filter(function(w){ return M.indexOf(w) < 0; }), missing = M.filter(function(w){ return A.indexOf(w) < 0; });
+  // word order: pairs of words that appear in both but in the opposite order
+  var order = [];
+  var once = function(arr, w){ return arr.indexOf(w) === arr.lastIndexOf(w); }, AUX = /^(is|are|was|were|do|does|did)$/;
+  for (var i = 0; i < A.length - 1; i++){ var x = A[i], y = A[i+1], mx = M.indexOf(x), my = M.indexOf(y); if (mx >= 0 && my >= 0 && my < mx && x !== y && once(A,x) && once(A,y) && once(M,x) && once(M,y) && !(skipVerbs && (AUX.test(x) || AUX.test(y)))) order.push("\"" + x + " " + y + "\" should be \"" + y + " " + x + "\""); }
+  if (extra.length && missing.length) out.push({cat:"gram", msg:"Wrong words: \"" + extra.join(" ") + "\" should not be in this sentence. A correct answer needs \"" + missing.join(" ") + "\" instead."});
+  else if (extra.length) out.push({cat:"gram", msg:"Extra words: \"" + extra.join(" ") + "\" should not be in this sentence."});
+  else if (missing.length) out.push({cat:"gram", msg:"Missing words: your sentence needs \"" + missing.join(" ") + "\"."});
+  if (order.length) out.push({cat:"gram", msg:"Word order: " + order.join("; ") + "."});
+  return out;
+}
 function checkClinic(idx, answer){
   var it = CLINIC[idx], a = answer.trim().replace(/\s+/g," "), out = [];
   if (!a) return {ok:false, empty:true, list:[]};
-  var isAlt = (it.alt || []).some(function(r){ return r.test(a); });
+  var accepted = it.accept ? it.accept.some(function(r){ return r.test(normAns(a)); }) : null;
+  var isAlt = accepted || (it.alt || []).some(function(r){ return r.test(a); });
   it.bad.forEach(function(b){ if (b.re.test(a)) out.push({cat:b.cat, msg:b.msg}); });
   it.need.forEach(function(n){ if (!n.re.test(a) && !(isAlt && n.cat==="gram")) { if (!out.some(function(o){ return o.cat===n.cat && (n.cat==="gram" || n.cat==="vocab"); })) out.push({cat:n.cat, msg:n.msg}); } });
+  // strict items: anything that is not an accepted answer is wrong, and we show exactly which words differ
+  if (accepted === false && !it.nodiff) diffModel(a, it.models, out.some(function(o){ return /order/i.test(o.msg); })).forEach(function(d){ out.push(d); });
   // general rules
   var extra = runRules(a).concat(sentenceChecks(a)).filter(function(i){ return i.title!=="Comma splice"; });
-  extra.forEach(function(i){ if (!out.some(function(o){ return o.cat === i.cat || o.msg.indexOf(i.found) >= 0; })) out.push({cat:i.cat, msg:i.title + ": \"" + i.found + "\" -> " + i.fix + ". " + i.why}); });
+  extra.forEach(function(i){ if (!out.some(function(o){ return o.msg.indexOf(i.found) >= 0 || (/order/i.test(i.title) && /order/i.test(o.msg)) || (o.cat === i.cat && o.cat !== "gram"); })) out.push({cat:i.cat, msg:i.title + ": \"" + i.found + "\" -> " + i.fix + ". " + i.why}); });
   if (!/^[A-Z]/.test(a) && !out.some(function(o){ return /capital/i.test(o.msg); })) out.push({cat:"mech", msg:"Start with a capital letter."});
+  if (/\batm\b/i.test(a) && !/\bATM\b/.test(a)) out.push({cat:"mech", msg:"ATM is a short form: write it in capital letters."});
+  if (/\bdara\b/.test(a)) out.push({cat:"mech", msg:"Dara is a name: it needs a capital D."});
   if (it.end && a.slice(-1) !== it.end && !out.some(function(o){ return o.cat==="mech" && /punctuation|question mark|full stop/i.test(o.msg); })) out.push({cat:"mech", msg:"End with \"" + it.end + "\"."});
-  // de-duplicate the Cambodia capital rule when already capitalized
   out = out.filter(function(o, i){ return out.findIndex(function(p){ return p.msg===o.msg; }) === i; });
-  return {ok: out.length === 0, list: out};
+  if (accepted === false && !out.length) out.push({cat:"gram", msg:"This is not one of the accepted answers. Check every word against the instruction."});
+  return {ok: out.length === 0, list: out, strict: !!it.accept};
 }
 
 /* ---------- Paragraph Repair ---------- */
