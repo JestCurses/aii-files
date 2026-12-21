@@ -206,7 +206,7 @@ select,input[type=number]{background:var(--bg);color:var(--ink);border:1px solid
   <div class="row" style="margin-top:10px"><button id="bDraw" class="b">Draw teams</button><button id="bClearDraw">Clear names from teams</button></div>
   <div class="teamcols" id="cols"></div>
 </div></div>
-<script>window.D = {"id": "l39", "num": 39, "unitTitle": "Unit 12: What's Your Game?", "title": "The Battle for the Soul of Kung Fu + Reader Quiz", "goal": "Scan for information in a reading and take the reader quiz.", "segs": [{"type": "predict", "title": "Bokator: Guess First", "why": "Guess before you read.", "items": [{"q": "Bokator is a martial art from...", "o": ["Thailand", "Cambodia", "China"], "a": 1}, {"q": "'Kun Lbokator' is often translated as...", "o": ["pounding a lion", "flying tiger", "strong hands"], "a": 0}, {"q": "In which year did UNESCO list Bokator?", "o": ["2002", "2012", "2022"], "a": 2}], "check": "Now read the Bokator text in the next round. Then reveal."}, {"type": "scan", "title": "Scan Race: Bokator", "why": "Scan for key information quickly, then build an outline. This is what you will do in the exam.", "text": "Bokator is an ancient Khmer martial art. Its full name, Kun Lbokator, is often translated as 'pounding a lion'. Fighters use their hands, feet, knees, elbows and even their heads. They wear a krama around the waist, and the color of the krama shows their level, from white for beginners to gold for great masters.\n\nFor hundreds of years, Bokator was taught from master to student. But during the Khmer Rouge years, from 1975 to 1979, many masters were killed, and the art almost disappeared. One master, San Kim Sean, escaped and later lived in the United States.\n\nWhen San Kim Sean returned to Cambodia in the 1990s, he started looking for surviving masters and began teaching Bokator again. At first he had only a handful of students. Today, there are Bokator clubs in many provinces and in other countries.\n\nIn 2022, UNESCO added Kun Lbokator to its list of the world's Intangible Cultural Heritage. The next year, in 2023, Bokator was included in the SEA Games, which Cambodia hosted for the first time. For many young Cambodians, learning Bokator is not only about fighting. It is about discipline, respect and keeping their culture alive.", "qs": [["What 'Kun Lbokator' is often translated as", "pounding a lion"], ["What fighters wear around the waist", "a krama"], ["The krama color of a beginner", "white"], ["Years of the Khmer Rouge", "1975 to 1979"], ["The master who brought Bokator back", "San Kim Sean"], ["Year UNESCO listed it", "2022"], ["Sports event it appeared in, and the year", "the SEA Games, 2023"], ["Three values students learn, apart from fighting", "discipline, respect, keeping culture alive"]], "time": 120}, {"type": "task", "title": "Reading: The Battle for the Soul of Kung Fu", "steps": ["Pages 138 to 139: read and answer the questions.", "Compare: how is the kung fu story like the Bokator story?"], "book": ["Book pp. 138-139"], "time": 900, "timers": [300, 600, 900], "box": ["Workbook", "<b>Unit 12 Reading: Scan for Information<\/b>"]}, {"type": "task", "title": "Reader Quiz", "steps": ["Clear your desk. Work alone.", "Check your answers before you hand it in."], "time": 1200, "timers": [900, 1200], "kick": "Reader quiz"}], "next": "Next lesson: The French Spiderman."};</script>
+<script>window.D = {"id": "l39", "num": 39, "unitTitle": "Unit 12: What's Your Game?", "title": "The Battle for the Soul of Kung Fu + Reader Quiz", "goal": "Scan for information in a reading and take the reader quiz.", "segs": [{"type": "predict", "title": "Bokator: Guess First", "why": "Guess before you read.", "items": [{"q": "Bokator is a martial art from...", "o": ["Thailand", "Cambodia", "China"], "a": 1}, {"q": "'Kun Lbokator' is often translated as...", "o": ["pounding a lion", "flying tiger", "strong hands"], "a": 0}, {"q": "In which year did UNESCO list Bokator?", "o": ["2002", "2012", "2022"], "a": 2}], "check": "Reveal the answers. Then scan the full text in the next round to find more."}, {"type": "scan", "title": "Scan Race: Bokator", "why": "Scan for key information quickly, then build an outline. This is what you will do in the exam.", "text": "Bokator is an ancient Khmer martial art. Its full name, Kun Lbokator, is often translated as 'pounding a lion'. Fighters use their hands, feet, knees, elbows and even their heads. They wear a krama around the waist, and the color of the krama shows their level, from white for beginners to gold for great masters.\n\nFor hundreds of years, Bokator was taught from master to student. But during the Khmer Rouge years, from 1975 to 1979, many masters were killed, and the art almost disappeared. One master, San Kim Sean, escaped and later lived in the United States.\n\nWhen San Kim Sean returned to Cambodia in the 1990s, he started looking for surviving masters and began teaching Bokator again. At first he had only a handful of students. Today, there are Bokator clubs in many provinces and in other countries.\n\nIn 2022, UNESCO added Kun Lbokator to its list of the world's Intangible Cultural Heritage. The next year, in 2023, Bokator was included in the SEA Games, which Cambodia hosted for the first time. For many young Cambodians, learning Bokator is not only about fighting. It is about discipline, respect and keeping their culture alive.", "qs": [["What 'Kun Lbokator' is often translated as", "pounding a lion"], ["What fighters wear around the waist", "a krama"], ["The krama color of a beginner", "white"], ["Years of the Khmer Rouge", "1975 to 1979"], ["The master who brought Bokator back", "San Kim Sean"], ["Year UNESCO listed it", "2022"], ["Sports event it appeared in, and the year", "the SEA Games, 2023"], ["Three values students learn, apart from fighting", "discipline, respect, keeping culture alive"]], "time": 120}, {"type": "task", "title": "Reading: The Battle for the Soul of Kung Fu", "steps": ["Pages 138 to 139: read and answer the questions.", "Compare: how is the kung fu story like the Bokator story?"], "book": ["Book pp. 138-139"], "time": 900, "timers": [300, 600, 900], "box": ["Workbook", "<b>Unit 12 Reading: Scan for Information<\/b>"]}, {"type": "task", "title": "Reader Quiz", "steps": ["Clear your desk. Work alone.", "Check your answers before you hand it in."], "time": 1200, "timers": [900, 1200], "kick": "Reader quiz"}], "next": "Next lesson: The French Spiderman."};</script>
 <script>
 /* Level 10 lesson game engine. DATA (window.D) is injected before this script. */
 const D = window.D;
@@ -307,13 +307,24 @@ R.intro = s => { const g = s.r, rt = RT[g.type];
   <div class="card box"><h3>How to answer</h3><ul>${how.map(x => `<li>${x}</li>`).join("")}</ul></div>
   <div class="card box"><h3>Points</h3><ul>${pts.map(x => `<li>${x}</li>`).join("")}</ul></div>
  </div></div>`); };
+function storyBox(n, g) {
+  const st = $("#story", n); if (!st) return;
+  const ps = [...st.querySelectorAll("p")]; let k = 1; const upd = () => { ps.forEach((p, i) => p.classList.toggle("hide", i >= k)); $("#bPart", n).disabled = k >= ps.length; $("#pc", n).textContent = "Part " + Math.min(k, ps.length) + " of " + ps.length; };
+  $("#bPart", n).onclick = () => { k++; upd(); st.lastElementChild && ps[k - 1] && ps[k - 1].scrollIntoView({ block: "nearest" }); beep(600, .05); };
+  $("#bAll", n).onclick = () => { k = ps.length; upd(); };
+  upd();
+}
+const storyHtml = g => g.story ? `<div class="card scan" id="story">${g.story.map(p => `<p>${p}</p>`).join("")}</div>
+ ${g.gloss ? `<div class="card box"><h3>Words to know</h3><div class="row" style="gap:8px 22px">${g.gloss.map(w => `<span style="font-size:1.15rem"><b>${esc(w[0])}</b>: ${esc(w[1])}</span>`).join("")}</div></div>` : ""}
+ <div class="row"><button class="b" id="bPart">Next part</button><button id="bAll">Show all</button><span class="mute" id="pc" style="font-size:1.1rem"></span></div>` : "";
 R.task = s => { const g = s.g; const n = el(`<div class="slide">
  <div class="kick">${esc(g.kick || "Class work")}</div><h2>${esc(g.title)}</h2>
  ${g.book ? `<div>${g.book.map(b => `<span class="bk">${esc(b)}</span>`).join("")}</div>` : ""}
- <div class="card"><ol class="task">${g.steps.map(x => `<li>${x}</li>`).join("")}</ol></div>
+ ${g.story ? `<ol class="mute" style="margin:0;padding-left:22px;font-size:1.05rem">${g.steps.map(x => `<li>${x}</li>`).join("")}</ol>` : `<div class="card"><ol class="task">${g.steps.map(x => `<li>${x}</li>`).join("")}</ol></div>`}
+ ${storyHtml(g)}
  ${g.box ? `<div class="card box"><h3>${esc(g.box[0])}</h3><p>${g.box[1]}</p></div>` : ""}
  <div class="ctrl"><div class="timer" id="tm">${fmtT(g.time || 0)}</div>${tbtns(g.timers || (g.time ? [g.time] : [60, 300, 600]))}</div></div>`);
-  wireT(n); return n; };
+  wireT(n); storyBox(n, g); return n; };
 R.final = () => { const rank = [...Array(TS.n).keys()].sort((a, b) => S.scores[b] - S.scores[a]);
   const p = (k, c) => rank[k] != null ? `<div class="${c}"><b>${T(rank[k])}</b><span>${S.scores[rank[k]]}</span></div>` : "";
   const n = el(`<div class="slide" style="align-items:center;text-align:center">
@@ -472,15 +483,16 @@ RT.builder = { label: "Sentence Builder",
 
 /* --- Predict and Check --- */
 RT.predict = { label: "Predict and Check",
-  what: ["BEFORE you watch or listen: guess the answers.", "Each team writes its guesses (A, B or C) for every question."],
-  how: ["Write all your team's guesses on paper now.", "The teacher records each team's guess on the board.", "Watch or listen, then we check together."],
+  what: ["BEFORE you read the story: guess the answers.", "Each team writes its guesses (A, B or C) for every question."],
+  how: ["Write all your team's guesses on paper now.", "The teacher records each team's guess on the board.", "Read the story together, then we check."],
   points: ["Each correct prediction: <b>+1</b>", "Points are added automatically when the answer is revealed."],
-  slides: g => [{ part: "ask" }, { part: "check" }],
+  slides: g => g.mid ? [{ part: "ask" }, { part: "mid" }, { part: "check" }] : [{ part: "ask" }, { part: "check" }],
   render: s => { const g = s.g, key = "pred" + s.i; S.used[key] = S.used[key] || {};
     const P = S.used[key];
+    if (s.part === "mid") return R.task({ g: Object.assign({ type: "task", kick: g.title + " · Read" }, g.mid) });
     if (s.part === "ask") {
       const n = el(`<div class="slide"><div class="kick">${esc(g.title)} · Before</div><h2>Guess first. Click each team's guess.</h2><div id="qs"></div>
-       <div class="ctrl"><div class="timer" id="tm">2:00</div>${tbtns([60, 120])}<span class="mute" style="font-size:1.2rem">Next slide: watch or listen, then check.</span></div></div>`);
+       <div class="ctrl"><div class="timer" id="tm">2:00</div>${tbtns([60, 120])}<span class="mute" style="font-size:1.2rem">${g.mid ? "Next: the story, then the check." : "Next: the check."}</span></div></div>`);
       const qs = $("#qs", n);
       g.items.forEach((it, qi) => { const c = el(`<div class="card" style="margin-bottom:10px"><div style="font-size:1.6rem;font-weight:700">${qi + 1}. ${it.q}</div><div class="grid3" style="margin-top:8px;grid-template-columns:repeat(${it.o.length},1fr)"></div></div>`);
         const gr = c.querySelector(".grid3");
