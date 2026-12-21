@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 11: Rain or Shine · Level 10</title>
+<style>
+:root{--blue:#1f6190;--dark:#16486b;--light:#e8f0f7;--ink:#1d2731;--ok:#1d8a4a;--no:#c0392b;--gold:#e0a526}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fa;margin:0;color:var(--ink);font-size:16px;line-height:1.45}
+.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.hd img{height:34px;background:#fff;border-radius:6px;padding:2px 4px}
+.hd .t{flex:1;min-width:0}
+#utitle{font-weight:bold;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#usub{font-size:12px;opacity:.85}
+.hb{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:6px;padding:5px 8px;font-size:13px;cursor:pointer}
+#timer{display:none;background:#fff;color:var(--blue);font-weight:bold;border-radius:6px;padding:4px 10px;font-variant-numeric:tabular-nums;cursor:pointer}
+#timer.over{background:var(--no);color:#fff}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:14px;padding:4px 10px;font-size:13px;cursor:pointer}
+.chip.on{background:#fff;color:var(--blue);font-weight:bold}
+#teams{display:none;flex-wrap:wrap;gap:6px;padding:6px 12px;background:var(--dark)}
+.team{display:flex;align-items:center;gap:4px;background:#fff;color:var(--ink);border-radius:6px;padding:3px 6px}
+.tn{font-weight:bold;font-size:13px}.ts{min-width:26px;text-align:center;font-weight:bold;font-size:18px;color:var(--blue)}
+.tb{border:1px solid #9ab3cc;background:#fff;border-radius:5px;min-width:28px;height:28px;font-size:16px;cursor:pointer}
+.tx{color:#fff;background:transparent;border-color:rgba(255,255,255,.6);font-size:12px;padding:0 8px}
+main{max-width:860px;margin:0 auto;padding:14px 14px 60px;background:#fff;min-height:100vh}
+h1{font-size:22px;color:var(--blue);margin:6px 0}
+h2{font-size:20px;color:var(--blue);margin:4px 0 6px;display:flex;align-items:center;gap:8px}
+.anum{background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.marks{font-size:13px;color:#667;margin-bottom:6px}
+.why{background:#fff8e6;border-left:4px solid var(--gold);padding:8px 10px;border-radius:4px;margin:8px 0}
+.how{background:var(--light);border-left:4px solid var(--blue);padding:8px 10px;border-radius:4px;margin:8px 0 14px}
+.how ol{margin:6px 0 0 0;padding-left:22px}.how li{margin:3px 0}
+.win{margin-top:6px;padding-top:6px;border-top:1px dashed #9ab3cc}
+.intro ul{padding-left:20px}.intro li{margin:6px 0}
+.intro a{color:var(--blue);font-weight:bold}
+.item{border:1px solid #cfdbe7;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.q{margin-bottom:8px}.q b{color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid #9ab3cc;background:#fff;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer;text-align:left}
+.opt.ok{background:#e3f5ea;border-color:var(--ok);font-weight:bold}
+.opt.no{background:#fbe5e2;border-color:var(--no);text-decoration:line-through}
+.fb{margin-top:8px;font-size:15px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.score{display:inline-block;font-weight:bold;color:var(--blue);margin:8px 8px 8px 0}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0}
+.timers{display:inline-flex;gap:4px}
+input[type=text],select,textarea{font-size:16px;font-family:inherit;padding:8px;border:1.5px solid #9ab3cc;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%;line-height:1.5}
+.inline{width:9.5em;max-width:60vw;padding:4px 6px;margin:2px 0}
+input.ok,select.ok{border-color:var(--ok);background:#e3f5ea}
+input.no,select.no{border-color:var(--no);background:#fbe5e2}
+input.shown{border-color:var(--gold);background:#fff8e6}
+.passage{background:#fbfcfd;border:1px solid #dde6ee;border-radius:8px;padding:10px 14px;margin:8px 0;line-height:1.7}
+.passage p{margin:0 0 10px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chipw{border:1px dashed var(--blue);border-radius:12px;padding:2px 10px;font-size:14px;color:var(--blue);background:#fff}
+.hint{font-size:13px;color:#667;margin:4px 0}
+.pool{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;background:#eef2f6;border-radius:8px;padding:8px}
+.pool.small{min-height:40px}
+.tile{border:1.5px solid #9ab3cc;background:#fff;border-radius:8px;padding:7px 10px;font-size:15px;cursor:pointer}
+.tile.sel{outline:3px solid var(--gold)}
+.tile.ok{border-color:var(--ok);background:#e3f5ea}.tile.no{border-color:var(--no);background:#fbe5e2}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.bin{border:2px solid var(--blue);border-radius:8px;min-height:90px;cursor:pointer}
+.binh{background:var(--blue);color:#fff;font-weight:bold;padding:6px 8px;font-size:14px}
+.binb{display:flex;flex-wrap:wrap;gap:5px;padding:6px}
+.line{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;border:2px dashed #9ab3cc;border-radius:8px;padding:6px;margin-bottom:6px}
+.line.ok{border-color:var(--ok);border-style:solid}.line.no{border-color:var(--no)}
+.mrow select{width:100%;margin-top:2px}
+.hunt .w{cursor:pointer;border-radius:3px;padding:0 1px}
+.hunt .w.hit{background:#ffe28a;font-weight:bold}
+.hunt .w.miss{background:#fbe5e2}
+.oh{font-weight:bold;color:var(--blue);margin:12px 0 4px;text-transform:uppercase;font-size:14px;letter-spacing:.5px}
+.orow{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;align-items:center;margin:4px 0}
+.orow label{font-size:15px}
+.orow input{width:100%}
+.bigcard{border:3px solid var(--blue);border-radius:12px;padding:22px 18px;font-size:22px;line-height:1.4;min-height:140px;margin:10px 0;background:#fbfcfd}
+.cnum{font-size:13px;color:#667;margin-bottom:6px}
+.csub{font-size:16px;color:#445;margin-top:10px}
+.twist{margin-top:14px;font-size:18px;color:var(--dark);background:#fff8e6;border-radius:8px;padding:8px}
+.muted{color:#778}
+.stories{display:grid;gap:8px;margin:6px 0}
+.story{border:1px solid #cfdbe7;border-radius:8px;padding:10px}
+.story.pick{border:2px solid var(--no);background:#fbe5e2}
+.wcheck{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wc{border-radius:12px;padding:3px 10px;background:#eef2f6;font-size:14px}
+.wc.ok{background:#e3f5ea;color:var(--ok);font-weight:bold}
+.pollrow{display:flex;flex-wrap:wrap;gap:6px}
+.cnt{display:inline-block;min-width:22px;background:var(--blue);color:#fff;border-radius:10px;text-align:center;margin-left:6px;font-size:13px}
+table.tbl{border-collapse:collapse;width:100%;margin:8px 0}
+table.tbl td,table.tbl th{border:1px solid #cfdbe7;padding:6px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--light)}
+footer{text-align:center;font-size:12px;color:#778;padding:20px 10px}
+body.board{font-size:20px}
+body.board main{max-width:1200px}
+body.board .opt,body.board .tile,body.board .btn{font-size:20px}
+body.board .bigcard{font-size:32px}
+body.board .passage{font-size:21px}
+body.board input[type=text],body.board select,body.board textarea{font-size:20px}
+@media (max-width:520px){.orow{grid-template-columns:1fr}.bigcard{font-size:19px}}
+</style></head>
+<body>
+<div class="top">
+ <div class="hd"><img src="data:image/png;base64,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" alt="Aii Language Center">
+  <div class="t"><div id="utitle"></div><div id="usub"></div></div>
+  <span id="timer" title="Tap to stop"></span>
+  <button class="hb" id="teambtn" title="Team scores">Teams</button>
+  <button class="hb" id="bigbtn" title="Bigger text for the board">Board</button>
+ </div>
+ <div id="chips"></div>
+ <div id="teams"></div>
+</div>
+<main id="main"></main>
+<footer>Mr. Jesse Pachioli · GEP 10 · MJQE 1202</footer>
+<script>window.DATA={"id": "u11", "num": 11, "title": "Unit 11: Rain or Shine", "sub": "Level 10 · World Class 1 · Book pages 120 to 131", "acts": [{"id": "u11-weather", "short": "Weather Sort", "title": "Weather Words: Hot, Cold, Wet or Wild?", "type": "sort", "book": "Use with the Unit 11 opener and Vocabulary, pages 120 to 123", "why": "Build a bank of weather words so you can explain how weather affects your life.", "how": ["Read each weather word. Ask your partner if you don't know it.", "Put it in the right box and press Check.", "Then tell your partner which weather you can't put up with and why."], "win": "Teams take turns. Correct card = 1 point. Use the word in a sentence about Cambodia = 1 bonus point.", "cats": ["Hot", "Cold", "Wet", "Windy or stormy"], "items": [["a heat wave", 0], ["boiling hot", 0], ["heat stroke", 0], ["scorching sun", 0], ["frigid", 1], ["freezing", 1], ["a cold spell", 1], ["snow flurries", 1], ["torrential rain", 2], ["pouring rain", 2], ["scattered showers", 2], ["a flood", 2], ["a typhoon", 3], ["a tornado", 3], ["a dust storm", 3], ["a blizzard", 3]]}, {"id": "u11-vocab", "short": "Stuck in Siem Reap", "title": "Stuck in Siem Reap: Vocabulary in Context", "type": "gap", "book": "Practice for Vocabulary, page 122", "why": "Use the unit verbs and adjectives in a new story.", "how": ["Read the story first.", "Type one word from the bank in each box. Change the verb form if needed.", "Press Check."], "win": "Pairs race. First pair with all green reads the story to the class.", "bank": ["take off", "postponed", "assessed", "considered", "refused", "tolerate", "looked after", "recovered", "cut off", "mild", "freezing", "intervened"], "text": "Dara was flying home from Siem Reap when a huge storm hit. The plane couldn't [[take off]], so the flight was [[postponed]] until the next morning. The airline [[assessed]] the situation and offered everyone a hotel room. Dara [[considered]] taking a bus instead, but the roads were flooded and the town was almost [[cut off]]. One angry man [[refused]] to leave the airport. He said he could not [[tolerate]] another night away from home. Finally, a police officer [[intervened]] and calmed him down. At the hotel, the air conditioner was so cold that the room felt [[freezing]]. A kind receptionist [[looked after]] an old woman who felt sick, and by morning she had [[recovered]]. When the weather became [[mild]] again, the plane finally left."}, {"id": "u11-pvsort", "short": "Phrasal Verb Sort", "title": "Separable, Inseparable or No Object?", "type": "sort", "book": "Practice for Grammar: Phrasal Verbs, page 123", "why": "Know where the object goes. 'Give it up' is correct; 'look them after' is wrong.", "how": ["Ask: can I put the object in the middle? (give it up = yes, separable).", "If the object must come after the whole verb, it is inseparable (look after them).", "If the verb never takes an object, it goes in the last box (the wind died down).", "Place the cards and press Check."], "win": "Teams take turns. A correct card with a correct example sentence = 2 points.", "cats": ["Separable: give it up", "Inseparable: look after it", "No object: it died down"], "items": [["give up", 0], ["put off", 0], ["size up", 0], ["think over", 0], ["call off", 0], ["cut off", 0], ["look after", 1], ["put up with", 1], ["come down with", 1], ["get over", 1], ["die down", 2], ["bounce back", 2], ["chill out", 2], ["freeze up", 2], ["storm out", 2], ["break down (a car)", 2]], "note": "Teacher tip: 'take off' can be separable (take off your shoes) or have no object (the plane took off)."}, {"id": "u11-pvwhere", "short": "Where Does 'It' Go?", "title": "Where Does 'It' Go?", "type": "mcq", "book": "Grammar practice, page 123", "why": "Pronouns are where most mistakes happen with phrasal verbs.", "how": ["Choose the correct sentence.", "Read the explanation."], "win": "Pairs: take turns. Most correct answers wins.", "items": [{"q": "The concert was cancelled because of the storm.", "o": ["They called off it.", "They called it off."], "a": 1, "why": "Separable verb + pronoun: the pronoun goes in the middle."}, {"q": "My little brother is sick.", "o": ["I have to look after him.", "I have to look him after."], "a": 0, "why": "Look after is inseparable."}, {"q": "The meeting was moved to next week.", "o": ["We put it off.", "We put off it."], "a": 0, "why": "Put off is separable."}, {"q": "This heat is terrible.", "o": ["I can't put up with it.", "I can't put it up with."], "a": 0, "why": "Three-word phrasal verbs are always inseparable."}, {"q": "Smoking is bad for you.", "o": ["You should give up it.", "You should give it up."], "a": 1, "why": "Pronoun in the middle."}, {"q": "Think about my offer and tell me tomorrow.", "o": ["Think it over.", "Think over it."], "a": 0, "why": "Think over is separable."}, {"q": "The flu is going around school.", "o": ["I came down with it.", "I came it down with."], "a": 0, "why": "Come down with is inseparable."}, {"q": "Which sentence is correct?", "o": ["The wind died it down.", "The wind died down."], "a": 1, "why": "Die down has no object."}]}, {"id": "u11-monsoon", "short": "Monsoon Monday", "title": "Monsoon Monday: Phrasal Verb Story", "type": "gap", "book": "Grammar and Listening practice, pages 123 to 124", "why": "Use phrasal verbs in a story about weather in Phnom Penh.", "how": ["Read the story.", "Type the phrasal verb in the correct form. The meaning in brackets helps you.", "Press Check."], "win": "Teams: each team fills one box in turn and reads the sentence aloud. Correct = 1 point.", "text": "On Monday afternoon, the rain started to (fall heavily) [[come down]] like a waterfall. The wind (increased) [[picked up]] and the street outside our school turned into a river. The principal decided to (cancel) [[call off]] the afternoon classes. My friend Vanna was so frustrated that he (left angrily) [[stormed out]] of the classroom. 'Just (relax) [[chill out]],' I told him. 'It will (stop for a while) [[hold off]] soon.' We waited for an hour until the storm (became weaker) [[died down]]. Then our moto (stopped working) [[broke down]] in the water, so we had to push it home. It took my city two days to (recover) [[bounce back]] from the flood."}, {"id": "u11-meanings", "short": "Meanings Match", "title": "Phrasal Verbs: What Do They Mean?", "type": "match", "book": "Listening: phrasal verbs for weather and people, page 124", "why": "Phrasal verbs have different meanings from the base verb. Learn them before the listening.", "how": ["Choose the meaning for each phrasal verb.", "Press Check.", "Then make a sentence about your own life with three of them."], "win": "Pairs: all correct = 3 points. A true sentence about your own life = 1 bonus point each.", "pairs": [["break through (the sun)", "appear from behind the clouds"], ["come down (rain)", "fall"], ["hold off (rain)", "not start yet"], ["chill out", "relax"], ["freeze up", "be too nervous to speak or move"], ["storm out", "leave a room angrily"], ["call off", "cancel"], ["size up", "look at and judge a situation"], ["step in", "get involved to help"], ["put up with", "tolerate"]]}, {"id": "u11-sinking", "short": "Sinking England", "title": "Sinking England: Predict and Check", "type": "mcq", "book": "Viewing: Sinking England, Video page 126", "why": "Predict what the video will say, then watch to check. You will need these ideas to explain how weather and the sea change people's lives.", "how": ["Before the video: teams write their guesses on paper.", "Watch the video.", "After the video: tap the answers and compare."], "win": "Correct prediction before the video = 2 points. Correct after the video = 1 point.", "items": [{"q": "Why is the coast of England getting smaller?", "o": ["The sea is wearing away the land (erosion).", "People are taking the sand.", "Earthquakes are moving it."], "a": 0, "why": "Waves batter the coastline and carry rock and soil away."}, {"q": "Great Britain is slowly tilting. Which part is rising?", "o": ["Scotland, in the north", "England, in the south"], "a": 0, "why": "Scotland is rising and southern England is sinking."}, {"q": "Why are sea levels rising?", "o": ["Global warming", "More rivers", "Big ships"], "a": 0, "why": "Warmer temperatures melt ice and make sea water expand."}, {"q": "What does the government spend most money on?", "o": ["New sea walls and repairing old ones", "Moving whole cities", "Building new beaches"], "a": 0, "why": "Sea walls defend the coastline."}, {"q": "In Essex, instead of building more walls, they are...", "o": ["letting the sea flood salt marshes", "building bigger walls", "doing nothing"], "a": 0, "why": "Salt marshes absorb the energy of the waves and protect the coast naturally."}, {"q": "'We simply can't continue to paper over the cracks' means...", "o": ["temporary fixes are not enough", "we need more paper", "the walls are perfect"], "a": 0, "why": "To paper over the cracks = to fix something only for a short time."}]}, {"id": "u11-truths", "short": "Two Truths & a Storm", "title": "Two Truths and a Storm: Which Story Is False?", "type": "reveal", "book": "Speaking: retell weather stories and explain which is false, page 127", "why": "Retell stories in your own words and give reasons for your opinion.", "how": ["Groups of three. Each student reads ONE story (A, B or C) silently for 30 seconds.", "Close the screen. Each student retells their story in their own words.", "The group decides which story is false and writes two reasons.", "One group member explains the choice to the class. Then the teacher presses Reveal."], "win": "Correct guess = 2 points. A clear reason ('I think B is false because...') = 1 point. Play four rounds.", "ask": "Two stories are true. One is false. Which one?", "rounds": [{"o": ["Snow fell on the sand dunes near Ain Sefra, a town at the edge of the Sahara Desert in Algeria.", "Over Lake Maracaibo in Venezuela, lightning storms happen on up to about 260 nights a year.", "In 2017, a hot rain fell in Dubai. It was so warm that people used it to make tea."], "a": 2, "why": "Story C is false. A and B are true: the Sahara town got snow in 2016 and 2018, and Lake Maracaibo has more lightning than almost anywhere on Earth."}, {"o": ["In 2013, spiders seemed to 'rain' from the sky in a town in Brazil. Thousands of them hung in giant webs between poles.", "A town in Norway paints its roads black every winter so that the sun melts the snow faster.", "The hottest air temperature ever officially recorded is 56.7°C, in Death Valley, USA, in 1913."], "a": 1, "why": "Story B is false. The spider 'rain' really happened, and Death Valley holds the official world record."}, {"o": ["Mawsynram, a village in India, gets almost 12 meters of rain in an average year.", "In 2019, it rained in Phnom Penh for 41 days without stopping, and the Royal Palace was closed for a month.", "A hailstone that fell in South Dakota, USA, in 2010 was about 20 centimeters wide."], "a": 1, "why": "Story B is false. Mawsynram is one of the wettest places on Earth, and the South Dakota hailstone is a record."}, {"o": ["In 1816, snow fell in parts of the USA and Europe in summer, after a huge volcano erupted in Indonesia the year before.", "Scientists can make it rain by spraying tiny particles into clouds.", "In 1999, a research station in Antarctica was blown three kilometers across the ice by the wind."], "a": 2, "why": "Story C is false. 1816 is called 'The Year Without a Summer', and making rain (cloud seeding) is real."}]}, {"id": "u11-infer", "short": "Weather Detective", "title": "Weather Detective: Making Inferences", "type": "mcq", "book": "Reading skill practice for pages 128 to 129", "why": "An inference is a smart guess based on clues. Practise finding the clue that proves your idea.", "how": ["Read the short text. It does not say the answer directly.", "Choose the best inference.", "Before you tap, say the clue words that helped you."], "win": "Teams: correct answer = 1 point, correct answer AND the right clue word = 2 points.", "items": [{"q": "Mrs. Chan closed every window, brought the plants inside and filled all the water jars. The sky turned dark green. What can you infer?", "o": ["A big storm is coming.", "She is moving house.", "It is a holiday."], "a": 0, "why": "Clues: closed windows, dark green sky."}, {"q": "The farmers looked at the dry, cracked fields and the empty pond. They prayed at the pagoda every evening. What can you infer?", "o": ["There has been no rain for a long time.", "The rice harvest was excellent.", "It is the rainy season."], "a": 0, "why": "Clues: dry, cracked fields; empty pond."}, {"q": "Sokha wore two jackets, a hat and gloves when she got off the plane. Her breath looked like smoke. What can you infer?", "o": ["She arrived somewhere very cold.", "She is sick.", "She is in Phnom Penh in April."], "a": 0, "why": "Clues: two jackets; breath like smoke."}, {"q": "The storm chasers turned their van around and drove away fast. The radio said, 'Take shelter now.' What can you infer?", "o": ["The tornado was coming towards them.", "They were bored.", "The van broke down."], "a": 0, "why": "Clues: drove away fast; take shelter."}, {"q": "All the ice cream in the shop was sold by 10 a.m., and the fans in the market were sold out. What can you infer?", "o": ["It is a very hot day.", "The shop is closing.", "It is raining."], "a": 0, "why": "Clues: ice cream and fans sold out."}, {"q": "Tim checked the wind speed again, looked at his team and said, 'Not today.' What can you infer about Tim?", "o": ["He is careful and responsible.", "He is lazy.", "He doesn't like his team."], "a": 0, "why": "He checks data and thinks of his team's safety before acting."}, {"q": "The flight board showed CANCELLED next to every flight. People were sleeping on the floor of the airport. What can you infer?", "o": ["Bad weather stopped all flights for many hours.", "The airport is new.", "People love the airport."], "a": 0, "why": "Clues: every flight cancelled; people sleeping there."}, {"q": "The beach was empty. Red flags were flying and the waves were higher than the lifeguard tower. What can you infer?", "o": ["Swimming is dangerous today.", "The beach is closed for a party.", "The water is very warm."], "a": 0, "why": "Clues: red flags; huge waves; empty beach."}]}, {"id": "u11-simile", "short": "Simile Studio", "title": "Simile Studio: Make It Vivid", "type": "match", "book": "Writing: A Vivid Description, page 130", "why": "Similes (like, as if, as ... as) turn a boring sentence into a picture.", "how": ["Match each beginning with the best ending.", "Press Check.", "Then change three endings to make your own, more surprising similes."], "win": "Pairs: all correct = 3 points. The class votes for the most creative new simile: 3 points.", "pairs": [["The rain hit the tin roof like", "a thousand drums at a wedding"], ["The air was as hot as", "the inside of an oven"], ["After the storm, the street looked as if", "a giant had thrown everything around"], ["The thunder was as loud as", "a bomb"], ["The lightning lit up the sky like", "a camera flash"], ["The wind screamed like", "an angry ghost"], ["I was so wet, I felt as if", "I had jumped into the Mekong"], ["The morning after the rain was as fresh as", "a cold glass of water"]]}, {"id": "u11-vivid", "short": "Vivid Writer", "title": "Vivid Writer: Describe a Storm", "type": "write", "key": "vivid", "book": "Writing: A Vivid Description, pages 130 to 131", "why": "Practise vivid writing before your homework. The checker counts your similes and senses.", "how": ["Imagine you are on a rooftop in Phnom Penh when a big storm arrives.", "Write 60 to 100 words. Describe what you see, hear, feel and smell.", "Use at least two similes and two phrasal verbs. Watch the checker turn green."], "win": "Volunteers read aloud. The class votes for the most vivid description.", "min": 60, "rows": 8, "checks": [{"l": "Similes (like, as if, as...as)", "any": ["like a", "like an", "like the", "as if", "as though"], "n": 2}, {"l": "Senses (see, hear, smell, feel, taste)", "any": ["see", "saw", "hear", "heard", "smell", "smelled", "feel", "felt", "taste", "sound", "loud"], "n": 3}, {"l": "Phrasal verbs", "any": ["picked up", "pick up", "came down", "come down", "died down", "die down", "broke through", "break through", "held off", "hold off", "cut off", "put up with"], "n": 2}], "words": ["frigid", "freezing", "mild", "torrential", "pouring", "heat wave", "flood", "thunder", "lightning"], "wordsNeed": 2}, {"id": "u11-trip", "short": "Trip Planner", "title": "Trip Planner: Plan Your Group's Journey", "type": "outline", "book": "Project: Planning a Trip", "why": "Plan the facts for your group's slide presentation in one place.", "how": ["Work in your project group of three.", "Research your country and fill in every box. Use short notes, not full sentences.", "Use these notes to make your slides. Every person presents at least one part."], "win": "A complete plan with weather facts and a packing list earns full planning points on the project score sheet.", "fields": [{"h": "Destination"}, {"l": "Country and city", "a": "e.g. Japan, Kyoto"}, {"l": "Best month to go and why", "a": "e.g. April: mild weather, cherry blossoms"}, {"h": "Weather"}, {"l": "Typical weather that month", "a": "e.g. 10 to 20°C, some rain"}, {"l": "One weather risk and what you will do", "a": "e.g. rain: bring umbrellas, plan museum days"}, {"h": "What to bring"}, {"l": "Clothes", "a": "e.g. light jacket, sweater, comfortable shoes"}, {"l": "Other things", "a": "e.g. power adapter, umbrella, medicine"}, {"h": "Preparation"}, {"l": "Documents (passport, visa...)", "a": "e.g. passport valid for 6 months, visa"}, {"l": "Budget per person", "a": "e.g. $1,200"}, {"h": "Plan"}, {"l": "Three things you will do", "a": "e.g. visit temples, try street food, see Mount Fuji"}, {"l": "Who presents which slide", "a": "e.g. Dara: weather; Nita: packing; Vuthy: activities"}]}, {"id": "u11-check", "short": "Quick Check", "title": "Unit 11 Quick Check", "type": "mcq", "book": "Review before Stop and Check: Unit Quiz", "why": "Check what you know before the unit quiz.", "how": ["Do this alone.", "Review the pages where you made mistakes."], "win": "10 or more correct: you are ready.", "items": [{"q": "Extremely cold:", "o": ["mild", "frigid", "boiling"], "a": 1, "why": "Frigid."}, {"q": "To delay an event:", "o": ["postpone", "recover", "refuse"], "a": 0, "why": "Postpone = put off."}, {"q": "Correct sentence:", "o": ["I looked after them.", "I looked them after."], "a": 0, "why": "Look after is inseparable."}, {"q": "Correct sentence:", "o": ["They called off it.", "They called it off."], "a": 1, "why": "Separable: pronoun in the middle."}, {"q": "'The wind is picking up' means the wind is...", "o": ["getting stronger", "stopping", "changing direction"], "a": 0, "why": "Pick up (no object) = increase."}, {"q": "'I can't put up with this heat' means I can't...", "o": ["tolerate it", "measure it", "find it"], "a": 0, "why": "Put up with = tolerate."}, {"q": "Which is a simile?", "o": ["The sky was dark.", "The sky was as dark as ink.", "The sky is the sky."], "a": 1, "why": "As ... as compares two things."}, {"q": "An inference is...", "o": ["a fact written in the text", "a conclusion you draw from clues", "a kind of storm"], "a": 1, "why": "You infer from evidence."}, {"q": "'His umbrella was dripping and his shoes were wet.' You can infer that...", "o": ["it was raining", "he is rich", "he was swimming"], "a": 0, "why": "Clues: dripping umbrella, wet shoes."}, {"q": "The gradual removal of rock by wind and sea is...", "o": ["erosion", "a coastline", "a heat wave"], "a": 0, "why": "Erosion."}, {"q": "'Chill out' means...", "o": ["relax", "get cold", "get angry"], "a": 0, "why": "Chill out = relax."}, {"q": "A vivid description uses...", "o": ["details for the senses and similes", "only numbers", "very short sentences only"], "a": 0, "why": "Vivid writing helps the reader see, hear and feel."}]}], "intro": "<h1>Unit 11: Rain or Shine<\/h1><p>Choose an activity. Every activity tells you <b>why<\/b> you are doing it, <b>how<\/b> it works and <b>how to win<\/b>. Press <b>Teams<\/b> to keep team scores and <b>Board<\/b> to make the text bigger on the projector.<\/p><ul><li><a href=\"#u11-weather\">1. Weather Words: Hot, Cold, Wet or Wild?<\/a><br><span class=\"muted\">Use with the Unit 11 opener and Vocabulary, pages 120 to 123<\/span><\/li><li><a href=\"#u11-vocab\">2. Stuck in Siem Reap: Vocabulary in Context<\/a><br><span class=\"muted\">Practice for Vocabulary, page 122<\/span><\/li><li><a href=\"#u11-pvsort\">3. Separable, Inseparable or No Object?<\/a><br><span class=\"muted\">Practice for Grammar: Phrasal Verbs, page 123<\/span><\/li><li><a href=\"#u11-pvwhere\">4. Where Does &#x27;It&#x27; Go?<\/a><br><span class=\"muted\">Grammar practice, page 123<\/span><\/li><li><a href=\"#u11-monsoon\">5. Monsoon Monday: Phrasal Verb Story<\/a><br><span class=\"muted\">Grammar and Listening practice, pages 123 to 124<\/span><\/li><li><a href=\"#u11-meanings\">6. Phrasal Verbs: What Do They Mean?<\/a><br><span class=\"muted\">Listening: phrasal verbs for weather and people, page 124<\/span><\/li><li><a href=\"#u11-sinking\">7. Sinking England: Predict and Check<\/a><br><span class=\"muted\">Viewing: Sinking England, Video page 126<\/span><\/li><li><a href=\"#u11-truths\">8. Two Truths and a Storm: Which Story Is False?<\/a><br><span class=\"muted\">Speaking: retell weather stories and explain which is false, page 127<\/span><\/li><li><a href=\"#u11-infer\">9. Weather Detective: Making Inferences<\/a><br><span class=\"muted\">Reading skill practice for pages 128 to 129<\/span><\/li><li><a href=\"#u11-simile\">10. Simile Studio: Make It Vivid<\/a><br><span class=\"muted\">Writing: A Vivid Description, page 130<\/span><\/li><li><a href=\"#u11-vivid\">11. Vivid Writer: Describe a Storm<\/a><br><span class=\"muted\">Writing: A Vivid Description, pages 130 to 131<\/span><\/li><li><a href=\"#u11-trip\">12. Trip Planner: Plan Your Group&#x27;s Journey<\/a><br><span class=\"muted\">Project: Planning a Trip<\/span><\/li><li><a href=\"#u11-check\">13. Unit 11 Quick Check<\/a><br><span class=\"muted\">Review before Stop and Check: Unit Quiz<\/span><\/li><\/ul>"};</script>
+<script>/* Level 10 activity engine. DATA is injected before this script. */
+(function () {
+  "use strict";
+  var D = window.DATA;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var el = function (tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  };
+  var shuffle = function (a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  };
+  var norm = function (s) {
+    return String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[.,!?;:"]/g, "").replace(/\s+/g, " ").trim();
+  };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var KEY = "aii-l10-" + D.id;
+
+  /* ---------- Team scoreboard ---------- */
+  var teams = null;
+  try { teams = JSON.parse(localStorage.getItem(KEY + "-teams")); } catch (e) { teams = null; }
+  function saveTeams() { try { localStorage.setItem(KEY + "-teams", JSON.stringify(teams)); } catch (e) {} }
+  function renderTeams() {
+    var box = $("#teams");
+    box.innerHTML = "";
+    if (!teams) { box.style.display = "none"; document.body.classList.remove("hasteams"); return; }
+    box.style.display = "flex"; document.body.classList.add("hasteams");
+    teams.forEach(function (t, i) {
+      var c = el("div", "team");
+      c.innerHTML = '<span class="tn">' + esc(t.n) + '</span><button class="tb" data-d="-1" aria-label="minus">-</button><span class="ts">' + t.s + '</span><button class="tb" data-d="1" aria-label="plus">+</button>';
+      c.querySelectorAll(".tb").forEach(function (b) {
+        b.onclick = function () { t.s += +b.dataset.d; saveTeams(); renderTeams(); };
+      });
+      box.appendChild(c);
+    });
+    var x = el("button", "tb tx", "Clear");
+    x.onclick = function () { if (teams) { teams.forEach(function (t) { t.s = 0; }); saveTeams(); renderTeams(); } };
+    box.appendChild(x);
+    var off = el("button", "tb tx", "Hide");
+    off.onclick = function () { teams = null; saveTeams(); renderTeams(); };
+    box.appendChild(off);
+  }
+  function setupTeams() {
+    var n = prompt("How many teams? (2 to 6)", "4");
+    n = parseInt(n, 10);
+    if (!(n >= 2 && n <= 6)) return;
+    teams = [];
+    for (var i = 0; i < n; i++) teams.push({ n: "Team " + String.fromCharCode(65 + i), s: 0 });
+    saveTeams(); renderTeams();
+  }
+
+  /* ---------- Timer ---------- */
+  var tInt = null;
+  function startTimer(sec) {
+    var t = $("#timer");
+    clearInterval(tInt);
+    var end = Date.now() + sec * 1000;
+    t.style.display = "inline-block";
+    t.classList.remove("over");
+    function tick() {
+      var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      t.textContent = Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+      if (left <= 0) { clearInterval(tInt); t.classList.add("over"); t.textContent = "Time!"; }
+    }
+    tick(); tInt = setInterval(tick, 250);
+  }
+  function timerButtons(secs) {
+    var w = el("div", "timers");
+    (secs || [30, 60, 120]).forEach(function (s) {
+      var b = el("button", "btn ghost", s < 60 ? s + " s" : (s / 60) + " min");
+      b.onclick = function () { startTimer(s); };
+      w.appendChild(b);
+    });
+    return w;
+  }
+
+  /* ---------- Activity renderers ---------- */
+  var R = {};
+
+  R.mcq = function (a, box) {
+    var items = a.shuffle === false ? a.items : a.items;
+    var score = el("div", "score");
+    var right = 0, answered = 0;
+    function upd() { score.textContent = "Score: " + right + " / " + items.length + (answered < items.length ? "  (" + (items.length - answered) + " left)" : ""); }
+    items.forEach(function (it, qi) {
+      var d = el("div", "item");
+      d.appendChild(el("div", "q", "<b>" + (qi + 1) + ".</b> " + it.q));
+      var opts = el("div", "opts");
+      var fb = el("div", "fb");
+      var done = false;
+      it.o.forEach(function (o, oi) {
+        var b = el("button", "opt", esc(o));
+        b.onclick = function () {
+          if (done) return;
+          done = true; answered++;
+          if (oi === it.a) { b.classList.add("ok"); right++; fb.innerHTML = "<b>Correct.</b> " + (it.why || ""); fb.className = "fb ok"; }
+          else {
+            b.classList.add("no"); opts.children[it.a].classList.add("ok");
+            fb.innerHTML = "<b>Not quite.</b> " + (it.why || ""); fb.className = "fb no";
+          }
+          upd();
+        };
+        opts.appendChild(b);
+      });
+      d.appendChild(opts); d.appendChild(fb);
+      box.appendChild(d);
+    });
+    upd(); box.appendChild(score);
+    var r = el("button", "btn ghost", "Start again");
+    r.onclick = function () { renderActivity(a, box.parentNode, true); };
+    box.appendChild(r);
+  };
+
+  R.gap = function (a, box) {
+    if (a.bank) {
+      var bk = el("div", "bank");
+      shuffle(a.bank).forEach(function (w) { bk.appendChild(el("span", "chipw", esc(w))); });
+      box.appendChild(bk);
+    }
+    var inputs = [];
+    (a.items || [a.text]).forEach(function (txt, i) {
+      var p = el("div", a.items ? "item" : "passage");
+      var html = (a.items ? "<b>" + (i + 1) + ".</b> " : "") + txt.replace(/\[\[(.+?)\]\]/g, function (_, ans) {
+        return '<input type="text" class="inline" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="' + esc(ans) + '">';
+      });
+      p.innerHTML = html;
+      p.querySelectorAll("input").forEach(function (x) { inputs.push(x); });
+      box.appendChild(p);
+    });
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var shw = el("button", "btn ghost", "Show answers");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0;
+      inputs.forEach(function (x) {
+        var alts = x.dataset.a.split("|").map(norm);
+        var good = alts.indexOf(norm(x.value)) >= 0;
+        x.classList.toggle("ok", good); x.classList.toggle("no", !good);
+        if (good) ok++;
+      });
+      res.textContent = ok + " / " + inputs.length + " correct";
+    };
+    shw.onclick = function () {
+      inputs.forEach(function (x) { if (!x.classList.contains("ok")) { x.value = x.dataset.a.split("|")[0]; x.classList.remove("no"); x.classList.add("shown"); } });
+    };
+    row.appendChild(chk); row.appendChild(shw); row.appendChild(res);
+    box.appendChild(row);
+  };
+
+  R.sort = function (a, box) {
+    var pool = el("div", "pool");
+    var bins = el("div", "bins");
+    var sel = null;
+    var tiles = [];
+    shuffle(a.items).forEach(function (it) {
+      var t = el("button", "tile", esc(it[0]));
+      t.dataset.c = it[1];
+      t.onclick = function (e) {
+        e.stopPropagation();
+        if (sel) sel.classList.remove("sel");
+        if (sel === t) { sel = null; return; }
+        sel = t; t.classList.add("sel");
+      };
+      tiles.push(t); pool.appendChild(t);
+    });
+    a.cats.forEach(function (c, ci) {
+      var b = el("div", "bin");
+      b.appendChild(el("div", "binh", esc(c)));
+      var body = el("div", "binb");
+      b.appendChild(body);
+      b.onclick = function (e) {
+        if (!sel) return;
+        sel.classList.remove("sel", "ok", "no");
+        sel.dataset.put = ci;
+        body.appendChild(sel); sel = null;
+      };
+      bins.appendChild(b);
+    });
+    pool.onclick = function (e) {
+      if (e.target === pool && sel) { sel.classList.remove("sel", "ok", "no"); delete sel.dataset.put; pool.appendChild(sel); sel = null; }
+    };
+    box.appendChild(el("div", "hint", "Tap a card, then tap the box where it belongs. Tap a placed card and then the grey area to move it back."));
+    box.appendChild(pool); box.appendChild(bins);
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0, placed = 0;
+      tiles.forEach(function (t) {
+        if (t.dataset.put == null) return;
+        placed++;
+        var good = String(t.dataset.put) === String(t.dataset.c);
+        t.classList.toggle("ok", good); t.classList.toggle("no", !good);
+        if (good) ok++;
+      });
+      res.textContent = ok + " / " + tiles.length + " correct" + (placed < tiles.length ? " (" + (tiles.length - placed) + " not placed)" : "");
+    };
+    var rs = el("button", "btn ghost", "Start again");
+    rs.onclick = function () { renderActivity(a, box.parentNode, true); };
+    row.appendChild(chk); row.appendChild(rs); row.appendChild(res);
+    box.appendChild(row);
+    if (a.note) box.appendChild(el("div", "fb", a.note));
+  };
+
+  R.order = function (a, box) {
+    a.items.forEach(function (it, i) {
+      var d = el("div", "item");
+      var words = it.split("/").map(function (w) { return w.trim(); });
+      var target = words.join(" ");
+      d.appendChild(el("div", "q", "<b>" + (i + 1) + ".</b> Build the sentence."));
+      var line = el("div", "line");
+      var pool = el("div", "pool small");
+      var fb = el("div", "fb");
+      function mk(w) {
+        var t = el("button", "tile", esc(w));
+        t.onclick = function () {
+          if (t.parentNode === pool) line.appendChild(t); else pool.appendChild(t);
+          fb.textContent = ""; fb.className = "fb";
+          line.classList.remove("ok", "no");
+        };
+        return t;
+      }
+      var sh = shuffle(words);
+      if (sh.join(" ") === target && words.length > 2) sh = sh.slice(1).concat(sh[0]);
+      sh.forEach(function (w) { pool.appendChild(mk(w)); });
+      var row = el("div", "row");
+      var chk = el("button", "btn", "Check");
+      chk.onclick = function () {
+        var got = Array.prototype.map.call(line.children, function (t) { return t.textContent; }).join(" ");
+        var good = norm(got) === norm(target);
+        line.classList.toggle("ok", good); line.classList.toggle("no", !good);
+        fb.innerHTML = good ? "<b>Correct.</b>" : (pool.children.length ? "Use every card." : "Not yet. Try moving some cards.");
+        fb.className = "fb " + (good ? "ok" : "no");
+      };
+      var shw = el("button", "btn ghost", "Show");
+      shw.onclick = function () { fb.innerHTML = "<b>Answer:</b> " + esc(target); fb.className = "fb"; };
+      row.appendChild(chk); row.appendChild(shw);
+      d.appendChild(line); d.appendChild(pool); d.appendChild(row); d.appendChild(fb);
+      box.appendChild(d);
+    });
+  };
+
+  R.match = function (a, box) {
+    var rights = a.pairs.map(function (p) { return p[1]; });
+    var opts = shuffle(rights);
+    var sels = [];
+    a.pairs.forEach(function (p, i) {
+      var d = el("div", "item mrow");
+      d.appendChild(el("div", "q", "<b>" + (i + 1) + ".</b> " + p[0]));
+      var s = el("select");
+      s.appendChild(el("option", null, "Choose..."));
+      opts.forEach(function (o) { var op = el("option", null, esc(o)); op.value = o; s.appendChild(op); });
+      s.dataset.a = p[1];
+      sels.push(s); d.appendChild(s); box.appendChild(d);
+    });
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0;
+      sels.forEach(function (s) { var g = s.value === s.dataset.a; s.classList.toggle("ok", g); s.classList.toggle("no", !g); if (g) ok++; });
+      res.textContent = ok + " / " + sels.length + " correct";
+    };
+    row.appendChild(chk); row.appendChild(res); box.appendChild(row);
+  };
+
+  /* hunt: tap target words inside a passage; targets marked {like this} */
+  R.hunt = function (a, box) {
+    var total = 0, found = 0;
+    var p = el("div", "passage hunt");
+    var stat = el("div", "score");
+    function upd() { stat.textContent = "Found: " + found + " / " + total; }
+    var html = a.text.replace(/\{(.+?)\}|([A-Za-z\u00C0-\u024F'\-]+)/g, function (m, tgt, w) {
+      if (tgt) { total++; return '<span class="w" data-t="1">' + esc(tgt) + "</span>"; }
+      return '<span class="w">' + esc(w) + "</span>";
+    });
+    p.innerHTML = html.replace(/\n\n/g, "<br><br>");
+    p.addEventListener("click", function (e) {
+      var w = e.target.closest(".w");
+      if (!w || w.classList.contains("hit") || w.classList.contains("miss")) return;
+      if (w.dataset.t) { w.classList.add("hit"); found++; upd(); if (found === total) { stat.textContent += "  All found."; } }
+      else { w.classList.add("miss"); setTimeout(function () { w.classList.remove("miss"); }, 700); }
+    });
+    var row = el("div", "row");
+    row.appendChild(timerButtons(a.timers || [60, 90, 120]));
+    var shw = el("button", "btn ghost", "Show all");
+    shw.onclick = function () { p.querySelectorAll('.w[data-t]').forEach(function (w) { w.classList.add("hit"); }); };
+    row.appendChild(shw);
+    box.appendChild(row); box.appendChild(stat); box.appendChild(p); upd();
+    if (a.after) R.outline({ fields: a.after }, box, true);
+  };
+
+  /* outline / organizer with free typing + keyword check */
+  R.outline = function (a, box) {
+    if (a.timers) box.appendChild(timerButtons(a.timers));
+    if (a.text) {
+      var p = el("div", "passage");
+      p.innerHTML = a.text.split(/\n\n/).map(function (x) { return "<p>" + x + "</p>"; }).join("");
+      box.appendChild(p);
+    }
+    var ins = [];
+    a.fields.forEach(function (f) {
+      if (f.h) { box.appendChild(el("div", "oh", esc(f.h))); return; }
+      var d = el("div", "orow");
+      d.appendChild(el("label", null, f.l));
+      var x = el("input"); x.type = "text"; x.setAttribute("autocomplete", "off");
+      x.dataset.k = f.k || ""; x.dataset.a = f.a || "";
+      d.appendChild(x); ins.push(x); box.appendChild(d);
+    });
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var shw = el("button", "btn ghost", "Show model answers");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0;
+      ins.forEach(function (x) {
+        var keys = x.dataset.k.split("|").filter(Boolean).map(norm);
+        var v = norm(x.value);
+        var g = keys.length ? keys.some(function (k) { return v.indexOf(k) >= 0; }) : v.length > 2;
+        x.classList.toggle("ok", g); x.classList.toggle("no", !g); if (g) ok++;
+      });
+      res.textContent = ok + " / " + ins.length + " look right";
+    };
+    shw.onclick = function () {
+      ins.forEach(function (x) { if (!x.classList.contains("ok")) { x.value = x.dataset.a; x.classList.remove("no"); x.classList.add("shown"); } });
+    };
+    row.appendChild(chk); row.appendChild(shw); row.appendChild(res); box.appendChild(row);
+  };
+
+  /* cards: random prompt deck with optional twist deck and timers */
+  R.cards = function (a, box) {
+    var deck = shuffle(a.deck), i = -1;
+    var card = el("div", "bigcard", '<span class="muted">Press <b>Draw a card</b> to start.</span>');
+    var row = el("div", "row");
+    var draw = el("button", "btn", "Draw a card");
+    var left = el("span", "score");
+    function upd() { left.textContent = (deck.length - i - 1) + " cards left"; }
+    draw.onclick = function () {
+      i++;
+      if (i >= deck.length) { deck = shuffle(a.deck); i = 0; }
+      var c = deck[i];
+      var tw = a.twist ? '<div class="twist">' + esc(a.twistLabel || "") + " <b>" + esc(a.twist[Math.floor(Math.random() * a.twist.length)]) + "</b></div>" : "";
+      card.innerHTML = '<div class="cnum">Card ' + (i + 1) + "</div>" + (typeof c === "string" ? c : c.t + (c.s ? '<div class="csub">' + c.s + "</div>" : "")) + tw;
+      upd();
+      if (a.autoTimer) startTimer(a.autoTimer);
+    };
+    row.appendChild(draw); row.appendChild(timerButtons(a.timers)); row.appendChild(left);
+    box.appendChild(row); box.appendChild(card); upd();
+  };
+
+  /* reveal rounds: several options, vote, then reveal */
+  R.reveal = function (a, box) {
+    a.rounds.forEach(function (r, ri) {
+      var d = el("div", "item");
+      d.appendChild(el("div", "q", "<b>Round " + (ri + 1) + ".</b> " + (r.q || a.ask || "")));
+      var opts = el("div", "stories");
+      r.o.forEach(function (o, oi) {
+        var s = el("div", "story", "<b>" + String.fromCharCode(65 + oi) + ".</b> " + o);
+        opts.appendChild(s);
+      });
+      d.appendChild(opts);
+      var fb = el("div", "fb");
+      var b = el("button", "btn", "Reveal");
+      b.onclick = function () {
+        opts.children[r.a].classList.add("pick");
+        fb.innerHTML = "<b>Answer: " + String.fromCharCode(65 + r.a) + ".</b> " + r.why; fb.className = "fb ok";
+      };
+      d.appendChild(b); d.appendChild(fb);
+      box.appendChild(d);
+    });
+  };
+
+  /* write: free writing with live checker */
+  R.write = function (a, box) {
+    var key = KEY + "-w-" + a.key;
+    var ta = el("textarea");
+    ta.rows = a.rows || 8;
+    ta.placeholder = a.ph || "Write here...";
+    try { ta.value = localStorage.getItem(key) || ""; } catch (e) {}
+    var info = el("div", "wcheck");
+    function check() {
+      try { localStorage.setItem(key, ta.value); } catch (e) {}
+      var v = " " + ta.value.toLowerCase().replace(/[\u2018\u2019]/g, "'") + " ";
+      var words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      var h = '<div class="wc ' + (words >= (a.min || 0) ? "ok" : "") + '">Words: ' + words + (a.min ? " / at least " + a.min : "") + "</div>";
+      (a.checks || []).forEach(function (c) {
+        var n = 0;
+        c.any.forEach(function (w) {
+          var re = new RegExp("(^|[^a-z])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[^a-z]|$)", "g");
+          var m = v.match(re); if (m) n += m.length;
+        });
+        var need = c.n || 1;
+        h += '<div class="wc ' + (n >= need ? "ok" : "") + '">' + esc(c.l) + ": " + Math.min(n, 99) + " / " + need + "</div>";
+      });
+      if (a.words) {
+        var used = a.words.filter(function (w) { return v.indexOf(w.toLowerCase()) >= 0; });
+        h += '<div class="wc ' + (used.length >= (a.wordsNeed || 3) ? "ok" : "") + '">Unit words used: ' + used.length + " / " + (a.wordsNeed || 3) + (used.length ? ' <span class="muted">(' + esc(used.join(", ")) + ")</span>" : "") + "</div>";
+      }
+      info.innerHTML = h;
+    }
+    ta.addEventListener("input", check);
+    box.appendChild(ta); box.appendChild(info);
+    if (a.words) {
+      var bk = el("div", "bank");
+      a.words.forEach(function (w) { bk.appendChild(el("span", "chipw", esc(w))); });
+      box.appendChild(el("div", "hint", "Unit words you can use:"));
+      box.appendChild(bk);
+    }
+    var clr = el("button", "btn ghost", "Clear my writing");
+    clr.onclick = function () { if (confirm("Delete your writing on this device?")) { ta.value = ""; check(); } };
+    box.appendChild(clr);
+    check();
+  };
+
+  /* poll: vote tally on the board (teacher taps) */
+  R.poll = function (a, box) {
+    a.items.forEach(function (it, i) {
+      var d = el("div", "item");
+      d.appendChild(el("div", "q", "<b>" + (i + 1) + ".</b> " + it.q));
+      var row = el("div", "pollrow");
+      it.o.forEach(function (o) {
+        var b = el("button", "opt", esc(o) + ' <span class="cnt">0</span>');
+        var n = 0;
+        b.onclick = function () { n++; b.querySelector(".cnt").textContent = n; };
+        b.oncontextmenu = function (e) { e.preventDefault(); n = Math.max(0, n - 1); b.querySelector(".cnt").textContent = n; };
+        row.appendChild(b);
+      });
+      d.appendChild(row);
+      if (it.f) d.appendChild(el("div", "fb", "<b>Follow-up:</b> " + it.f));
+      box.appendChild(d);
+    });
+  };
+
+  /* ---------- page ---------- */
+  function renderActivity(a, sec, again) {
+    var box = sec.querySelector(".abody");
+    box.innerHTML = "";
+    R[a.type](a, box);
+  }
+
+  function build() {
+    document.title = D.title;
+    $("#utitle").textContent = D.title;
+    $("#usub").textContent = D.sub;
+    var nav = $("#chips"), main = $("#main");
+    var intro = el("section", "intro");
+    intro.innerHTML = D.intro;
+    main.appendChild(intro);
+    D.acts.forEach(function (a, i) {
+      var c = el("button", "chip", (i + 1) + ". " + esc(a.short || a.title));
+      c.onclick = function () { location.hash = a.id; };
+      nav.appendChild(c);
+      var s = el("section", "act");
+      s.id = a.id;
+      s.innerHTML = '<h2><span class="anum">' + (i + 1) + "</span>" + esc(a.title) + "</h2>" +
+        (a.book ? '<div class="marks">' + esc(a.book) + "</div>" : "") +
+        '<div class="why"><b>Why:</b> ' + a.why + "</div>" +
+        '<div class="how"><b>How it works</b><ol>' + a.how.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ol>" +
+        (a.win ? '<div class="win"><b>How to win:</b> ' + a.win + "</div>" : "") + "</div>";
+      var body = el("div", "abody");
+      s.appendChild(body);
+      main.appendChild(s);
+      R[a.type](a, body);
+    });
+    function show() {
+      var h = location.hash.slice(1);
+      var secs = main.querySelectorAll("section.act");
+      var any = false;
+      secs.forEach(function (s, i) {
+        var on = s.id === h;
+        s.style.display = on ? "block" : "none";
+        nav.children[i].classList.toggle("on", on);
+        if (on) { any = true; var c = nav.children[i]; nav.scrollLeft = c.offsetLeft - nav.clientWidth / 2 + c.offsetWidth / 2; }
+      });
+      intro.style.display = any ? "none" : "block";
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", show);
+    show();
+    $("#bigbtn").onclick = function () { document.body.classList.toggle("board"); };
+    $("#teambtn").onclick = function () { teams ? (teams = null, saveTeams(), renderTeams()) : setupTeams(); };
+    $("#timer").onclick = function () { clearInterval(tInt); this.style.display = "none"; };
+    renderTeams();
+  }
+  build();
+})();
+</script>
+</body></html>

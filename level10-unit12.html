@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 12: What&#x27;s Your Game? · Level 10</title>
+<style>
+:root{--blue:#1f6190;--dark:#16486b;--light:#e8f0f7;--ink:#1d2731;--ok:#1d8a4a;--no:#c0392b;--gold:#e0a526}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fa;margin:0;color:var(--ink);font-size:16px;line-height:1.45}
+.top{background:var(--blue);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.hd img{height:34px;background:#fff;border-radius:6px;padding:2px 4px}
+.hd .t{flex:1;min-width:0}
+#utitle{font-weight:bold;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#usub{font-size:12px;opacity:.85}
+.hb{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:6px;padding:5px 8px;font-size:13px;cursor:pointer}
+#timer{display:none;background:#fff;color:var(--blue);font-weight:bold;border-radius:6px;padding:4px 10px;font-variant-numeric:tabular-nums;cursor:pointer}
+#timer.over{background:var(--no);color:#fff}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:14px;padding:4px 10px;font-size:13px;cursor:pointer}
+.chip.on{background:#fff;color:var(--blue);font-weight:bold}
+#teams{display:none;flex-wrap:wrap;gap:6px;padding:6px 12px;background:var(--dark)}
+.team{display:flex;align-items:center;gap:4px;background:#fff;color:var(--ink);border-radius:6px;padding:3px 6px}
+.tn{font-weight:bold;font-size:13px}.ts{min-width:26px;text-align:center;font-weight:bold;font-size:18px;color:var(--blue)}
+.tb{border:1px solid #9ab3cc;background:#fff;border-radius:5px;min-width:28px;height:28px;font-size:16px;cursor:pointer}
+.tx{color:#fff;background:transparent;border-color:rgba(255,255,255,.6);font-size:12px;padding:0 8px}
+main{max-width:860px;margin:0 auto;padding:14px 14px 60px;background:#fff;min-height:100vh}
+h1{font-size:22px;color:var(--blue);margin:6px 0}
+h2{font-size:20px;color:var(--blue);margin:4px 0 6px;display:flex;align-items:center;gap:8px}
+.anum{background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.marks{font-size:13px;color:#667;margin-bottom:6px}
+.why{background:#fff8e6;border-left:4px solid var(--gold);padding:8px 10px;border-radius:4px;margin:8px 0}
+.how{background:var(--light);border-left:4px solid var(--blue);padding:8px 10px;border-radius:4px;margin:8px 0 14px}
+.how ol{margin:6px 0 0 0;padding-left:22px}.how li{margin:3px 0}
+.win{margin-top:6px;padding-top:6px;border-top:1px dashed #9ab3cc}
+.intro ul{padding-left:20px}.intro li{margin:6px 0}
+.intro a{color:var(--blue);font-weight:bold}
+.item{border:1px solid #cfdbe7;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.q{margin-bottom:8px}.q b{color:var(--blue)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1.5px solid #9ab3cc;background:#fff;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer;text-align:left}
+.opt.ok{background:#e3f5ea;border-color:var(--ok);font-weight:bold}
+.opt.no{background:#fbe5e2;border-color:var(--no);text-decoration:line-through}
+.fb{margin-top:8px;font-size:15px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.score{display:inline-block;font-weight:bold;color:var(--blue);margin:8px 8px 8px 0}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0}
+.timers{display:inline-flex;gap:4px}
+input[type=text],select,textarea{font-size:16px;font-family:inherit;padding:8px;border:1.5px solid #9ab3cc;border-radius:6px;background:#fff;color:var(--ink)}
+textarea{width:100%;line-height:1.5}
+.inline{width:9.5em;max-width:60vw;padding:4px 6px;margin:2px 0}
+input.ok,select.ok{border-color:var(--ok);background:#e3f5ea}
+input.no,select.no{border-color:var(--no);background:#fbe5e2}
+input.shown{border-color:var(--gold);background:#fff8e6}
+.passage{background:#fbfcfd;border:1px solid #dde6ee;border-radius:8px;padding:10px 14px;margin:8px 0;line-height:1.7}
+.passage p{margin:0 0 10px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chipw{border:1px dashed var(--blue);border-radius:12px;padding:2px 10px;font-size:14px;color:var(--blue);background:#fff}
+.hint{font-size:13px;color:#667;margin:4px 0}
+.pool{display:flex;flex-wrap:wrap;gap:6px;min-height:48px;background:#eef2f6;border-radius:8px;padding:8px}
+.pool.small{min-height:40px}
+.tile{border:1.5px solid #9ab3cc;background:#fff;border-radius:8px;padding:7px 10px;font-size:15px;cursor:pointer}
+.tile.sel{outline:3px solid var(--gold)}
+.tile.ok{border-color:var(--ok);background:#e3f5ea}.tile.no{border-color:var(--no);background:#fbe5e2}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.bin{border:2px solid var(--blue);border-radius:8px;min-height:90px;cursor:pointer}
+.binh{background:var(--blue);color:#fff;font-weight:bold;padding:6px 8px;font-size:14px}
+.binb{display:flex;flex-wrap:wrap;gap:5px;padding:6px}
+.line{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;border:2px dashed #9ab3cc;border-radius:8px;padding:6px;margin-bottom:6px}
+.line.ok{border-color:var(--ok);border-style:solid}.line.no{border-color:var(--no)}
+.mrow select{width:100%;margin-top:2px}
+.hunt .w{cursor:pointer;border-radius:3px;padding:0 1px}
+.hunt .w.hit{background:#ffe28a;font-weight:bold}
+.hunt .w.miss{background:#fbe5e2}
+.oh{font-weight:bold;color:var(--blue);margin:12px 0 4px;text-transform:uppercase;font-size:14px;letter-spacing:.5px}
+.orow{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;align-items:center;margin:4px 0}
+.orow label{font-size:15px}
+.orow input{width:100%}
+.bigcard{border:3px solid var(--blue);border-radius:12px;padding:22px 18px;font-size:22px;line-height:1.4;min-height:140px;margin:10px 0;background:#fbfcfd}
+.cnum{font-size:13px;color:#667;margin-bottom:6px}
+.csub{font-size:16px;color:#445;margin-top:10px}
+.twist{margin-top:14px;font-size:18px;color:var(--dark);background:#fff8e6;border-radius:8px;padding:8px}
+.muted{color:#778}
+.stories{display:grid;gap:8px;margin:6px 0}
+.story{border:1px solid #cfdbe7;border-radius:8px;padding:10px}
+.story.pick{border:2px solid var(--no);background:#fbe5e2}
+.wcheck{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.wc{border-radius:12px;padding:3px 10px;background:#eef2f6;font-size:14px}
+.wc.ok{background:#e3f5ea;color:var(--ok);font-weight:bold}
+.pollrow{display:flex;flex-wrap:wrap;gap:6px}
+.cnt{display:inline-block;min-width:22px;background:var(--blue);color:#fff;border-radius:10px;text-align:center;margin-left:6px;font-size:13px}
+table.tbl{border-collapse:collapse;width:100%;margin:8px 0}
+table.tbl td,table.tbl th{border:1px solid #cfdbe7;padding:6px;text-align:left;vertical-align:top}
+table.tbl th{background:var(--light)}
+footer{text-align:center;font-size:12px;color:#778;padding:20px 10px}
+body.board{font-size:20px}
+body.board main{max-width:1200px}
+body.board .opt,body.board .tile,body.board .btn{font-size:20px}
+body.board .bigcard{font-size:32px}
+body.board .passage{font-size:21px}
+body.board input[type=text],body.board select,body.board textarea{font-size:20px}
+@media (max-width:520px){.orow{grid-template-columns:1fr}.bigcard{font-size:19px}}
+</style></head>
+<body>
+<div class="top">
+ <div class="hd"><img src="data:image/png;base64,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" alt="Aii Language Center">
+  <div class="t"><div id="utitle"></div><div id="usub"></div></div>
+  <span id="timer" title="Tap to stop"></span>
+  <button class="hb" id="teambtn" title="Team scores">Teams</button>
+  <button class="hb" id="bigbtn" title="Bigger text for the board">Board</button>
+ </div>
+ <div id="chips"></div>
+ <div id="teams"></div>
+</div>
+<main id="main"></main>
+<footer>Mr. Jesse Pachioli · GEP 10 · MJQE 1202</footer>
+<script>window.DATA={"id": "u12", "num": 12, "title": "Unit 12: What's Your Game?", "sub": "Level 10 · World Class 1 · Book pages 132 to 143", "acts": [{"id": "u12-sports", "short": "Team or Solo?", "title": "Team or Individual? Sports Sort", "type": "sort", "book": "Use with the Unit 12 opener, pages 132 to 133", "why": "Warm up the vocabulary of team and individual sports.", "how": ["Put each sport in the right box.", "Press Check.", "Tell your partner: which sport would you choose, and which personal quality does it need?"], "win": "Teams take turns. Correct card = 1 point.", "cats": ["Team sports", "Individual sports"], "items": [["football", 0], ["volleyball", 0], ["basketball", 0], ["rugby", 0], ["sepak takraw", 0], ["rowing in a dragon boat race", 0], ["hockey", 0], ["Bokator", 1], ["swimming", 1], ["rock climbing", 1], ["chess", 1], ["cycling", 1], ["kickboxing", 1], ["golf", 1]]}, {"id": "u12-vocab", "short": "Mom's Story", "title": "Srey Mom's Story: Vocabulary in Context", "type": "gap", "book": "Practice for Vocabulary, page 134", "why": "Use the sports words in a new athlete profile.", "how": ["Read the profile first.", "Type a word from the bank in each box.", "Press Check."], "win": "Pairs race. First pair with all green wins.", "bank": ["obsessed", "coach", "in shape", "commitment", "motivation", "opponents", "beat", "defend", "championship", "achieve", "got used to"], "text": "Srey Mom started playing volleyball when she was twelve. By fourteen she was [[obsessed]] with it: she watched matches every night. Her [[coach]] told her that talent was not enough. To stay [[in shape]], she ran every morning at 5:00, even in the rainy season. It took real [[commitment]]. Some days her [[motivation]] was low, but she never stopped. At first, her [[opponents]] were older and taller, and her team could never [[beat]] them. Slowly, Mom learned to [[defend]] the net and read the other players' moves. After two years she [[got used to]] playing against stronger teams. Last year, her team won the national [[championship]]. 'You can [[achieve]] anything if you work hard,' she says."}, {"id": "u12-self", "short": "Self- Words", "title": "Self- Words: Which One Fits?", "type": "mcq", "book": "Vocabulary: self- words, page 134", "why": "Words with self- describe personal qualities. You need them for your essay and presentation.", "how": ["Read the sentence and choose the best self- word.", "Tell a partner about a person you know who has this quality."], "win": "Pairs take turns. Most correct wins.", "items": [{"q": "Kim practices piano every day without anyone telling her. She has a lot of ____.", "o": ["self-discipline", "self-defense", "self-service"], "a": 0, "why": "Self-discipline = making yourself do what you should."}, {"q": "After winning three matches, Rith walked onto the court with great ____.", "o": ["self-confidence", "self-employment", "self-centeredness"], "a": 0, "why": "Self-confidence = believing in yourself."}, {"q": "Many girls learn Bokator for ____. They want to protect themselves.", "o": ["self-defense", "self-portrait", "self-discipline"], "a": 0, "why": "Self-defense = protecting yourself."}, {"q": "He only talks about himself and never listens. He is so ____.", "o": ["self-centered", "self-confident", "self-employed"], "a": 0, "why": "Self-centered = thinking only about yourself."}, {"q": "My aunt has her own small business. She is ____.", "o": ["self-employed", "self-conscious", "self-centered"], "a": 0, "why": "Self-employed = working for yourself."}, {"q": "Vanna feels ____ about his voice, so he never sings in front of others.", "o": ["self-conscious", "self-disciplined", "self-defense"], "a": 0, "why": "Self-conscious = worried about what others think of you."}]}, {"id": "u12-patterns", "short": "Reporting Patterns", "title": "Reported Speech: Which Pattern?", "type": "sort", "book": "Practice for Grammar: Reported Speech, page 135", "why": "Different reporting verbs need different patterns. Learn which is which.", "how": ["Read each reported sentence.", "Look at what follows the verb: a that-clause, a person + that-clause, or a person + to + verb.", "Place the card and press Check."], "win": "Teams take turns. Correct card = 1 point. Turn it back into direct speech = 1 bonus point.", "cats": ["1. verb + (that) clause", "2. verb + person + (that) clause", "3. verb + person + to + verb"], "items": [["Dara said that he was tired.", 0], ["The coach explained that the match was cancelled.", 0], ["She mentioned that she played chess.", 0], ["He insisted that he was right.", 0], ["Mom told me that dinner was ready.", 1], ["The coach promised us that we would play.", 1], ["My friend reminded me that the test was on Monday.", 1], ["He convinced his parents that boxing was safe.", 1], ["The teacher encouraged us to practice more.", 2], ["She invited me to join her team.", 2], ["My brother begged me to lend him my bike.", 2], ["The coach told us to run faster.", 2]]}, {"id": "u12-report", "short": "Report It!", "title": "Report It! Direct to Reported Speech", "type": "gap", "book": "Grammar practice, page 135", "why": "Practise the tense and pronoun changes in reported speech.", "how": ["Read the direct speech.", "Type the missing words in the reported sentence. Move the tense back (am → was, will → would, can → could).", "Press Check."], "win": "Teams take turns. Correct = 1 point. Wrong answers can be stolen by the next team.", "items": ["\"I am tired,\" said Sokha. → Sokha said that she [[was]] tired.", "\"We will win,\" said the captain. → The captain said that they [[would]] win.", "\"I can swim 2 kilometers,\" said Rith. → Rith said that he [[could]] swim 2 kilometers.", "\"I play badminton every day,\" said Lina. → Lina said that she [[played]] badminton every day.", "\"Practice harder!\" the coach told us. → The coach told us [[to practice]] harder.", "\"Please come to my match,\" Vanna said to me. → Vanna invited me [[to come]] to his match.", "\"I have broken my leg,\" said Tom. → Tom said that he [[had broken]] his leg.", "\"Don't forget your shoes,\" Mom said to me. → Mom reminded me [[not to forget]] my shoes.", "\"I'm training for the SEA Games,\" said Nita. → Nita said that she [[was training]] for the SEA Games.", "\"I'll help you,\" Dara said to Mony. → Dara promised Mony that he [[would help]] her."]}, {"id": "u12-rumor", "short": "Rumor Mill", "title": "Rumor Mill: Report What They Said", "type": "cards", "book": "Speaking with reported speech, pages 135 and 137", "why": "Reported speech is how we pass on news. Practise it fast, out loud.", "how": ["Student A draws a card and reads the quote aloud ONCE. Then close the screen.", "Student B reports it to the team using the reporting verb in the gold box. Example: 'The coach encouraged us to...'", "The team checks: is the tense right? Are the pronouns right?"], "win": "Correct report = 1 point. Correct report with the gold verb = 2 points. Play until every student has reported twice.", "twistLabel": "Use the verb:", "twist": ["said", "explained", "told (person)", "promised", "insisted", "reminded (person)", "encouraged (person) to", "begged (person) to"], "deck": [{"t": "Coach: \"You can win this match if you stay calm.\""}, {"t": "Mom: \"I'm making your favorite food tonight.\""}, {"t": "Teammate: \"I've never played against such a strong team.\""}, {"t": "Teacher: \"Bring your workbook on Monday.\""}, {"t": "Best friend: \"I'll come to your Bokator competition.\""}, {"t": "Little brother: \"Please let me play your video game.\""}, {"t": "Referee: \"The match will start in ten minutes.\""}, {"t": "Famous player: \"I practiced eight hours a day when I was young.\""}, {"t": "Doctor: \"You shouldn't play for two weeks.\""}, {"t": "Captain: \"We are going to train at 6:00 a.m. tomorrow.\""}]}, {"id": "u12-abroad", "short": "Playing Abroad", "title": "Playing Abroad: Predict the Interview", "type": "poll", "book": "Listening: interview with a professional basketball player in China, page 136", "why": "Predict the challenges before you listen, then listen for details to check.", "how": ["Before listening: the class votes on each question (teacher taps to count).", "Listen to the interview.", "After listening: report what the player said with reported speech: 'He said that...'"], "win": "The side of the class with the most correct predictions after listening wins.", "items": [{"q": "What is the hardest thing for a player who moves to a new country?", "o": ["The language", "The food", "Being away from family"], "f": "Report what the player said about it."}, {"q": "Would a young foreign player enjoy being famous in China?", "o": ["Yes", "No", "Sometimes"], "f": "What did he say about privacy?"}, {"q": "Would YOU play a sport in another country for two years?", "o": ["Yes", "No", "Maybe"], "f": "If you went, what would you miss most?"}, {"q": "Who helps a foreign player the most?", "o": ["An interpreter", "The coach", "Teammates"], "f": "Report what the player said."}]}, {"id": "u12-bokator", "short": "Bokator Scan", "title": "Scan Sprint: The Return of Bokator", "type": "outline", "book": "Reading skill practice for pages 138 to 139 (a new text)", "why": "Scan for key information quickly, then build an outline. This is what you will do in the exam.", "how": ["Press the 2 min timer.", "Do NOT read every word. Scan for the information in each box: numbers, years, names.", "Type short answers and press Check."], "win": "Pairs: finish with all answers green before the timer ends = 3 points.", "text": "Bokator is an ancient Khmer martial art. Its full name, Kun Lbokator, is often translated as 'pounding a lion'. Fighters use their hands, feet, knees, elbows and even their heads. They wear a krama around the waist, and the color of the krama shows their level, from white for beginners to gold for great masters.\n\nFor hundreds of years, Bokator was taught from master to student. But during the Khmer Rouge years, from 1975 to 1979, many masters were killed, and the art almost disappeared. One master, San Kim Sean, escaped and later lived in the United States.\n\nWhen San Kim Sean returned to Cambodia in the 1990s, he started looking for surviving masters and began teaching Bokator again. At first he had only a handful of students. Today, there are Bokator clubs in many provinces and in other countries.\n\nIn 2022, UNESCO added Kun Lbokator to its list of the world's Intangible Cultural Heritage. The next year, in 2023, Bokator was included in the SEA Games, which Cambodia hosted for the first time. For many young Cambodians, learning Bokator is not only about fighting. It is about discipline, respect and keeping their culture alive.", "timers": [120, 180], "fields": [{"l": "What 'Kun Lbokator' is often translated as", "k": "lion", "a": "pounding a lion"}, {"l": "What fighters wear around the waist", "k": "krama", "a": "a krama"}, {"l": "The krama color of a beginner", "k": "white", "a": "white"}, {"l": "Years of the Khmer Rouge", "k": "1975", "a": "1975 to 1979"}, {"l": "The master who brought Bokator back", "k": "san kim sean|kim sean", "a": "San Kim Sean"}, {"l": "Year UNESCO listed it", "k": "2022", "a": "2022"}, {"l": "Sports event it appeared in, and the year", "k": "sea games", "a": "the SEA Games, 2023"}, {"l": "Three values students learn, apart from fighting", "k": "discipline|respect|culture", "a": "discipline, respect, keeping culture alive"}]}, {"id": "u12-risk", "short": "Would You Risk It?", "title": "Would You Risk It? After the Spiderman Video", "type": "poll", "book": "Viewing: Alain Robert, 'The French Spiderman', page 140", "why": "Evaluate risk and personal qualities after the video. Give reasons for your opinion.", "how": ["The teacher reads the question. Students move to A, B or C. The teacher taps to count.", "Two students from different groups explain their choice in one or two sentences.", "Answer the follow-up with a partner."], "win": "No winners. Good reasons and good questions earn participation points.", "items": [{"q": "Is climbing a skyscraper with no ropes brave or foolish?", "o": ["Brave", "Foolish", "Both"], "f": "Which personal qualities does Alain Robert need?"}, {"q": "Should the police arrest climbers like Alain Robert?", "o": ["Yes", "No", "Only if they are in danger"], "f": "If you were the mayor, what would you do?"}, {"q": "Would you risk your life for a sport?", "o": ["Never", "Maybe for a big prize", "Yes, for the passion"], "f": "What is the most dangerous thing you have ever done?"}, {"q": "Which is the best reason to do an extreme sport?", "o": ["To overcome fear", "To be famous", "To make money"], "f": "Report what your partner said: 'She said that...'"}]}, {"id": "u12-qualities", "short": "What It Takes", "title": "What It Takes: Activities and Qualities", "type": "cards", "book": "Writing: Explain Important Qualities, page 141", "why": "Evaluate the relationship between an activity and the personal qualities it needs. This is your essay and speaking test topic.", "how": ["Draw an activity card.", "Your team has 60 seconds to choose the THREE most important qualities for it.", "The speaker must defend the quality in the gold box: is it important for this activity or not? Give a reason and an example."], "win": "The other teams vote: convincing (2 points) or not convincing (0).", "timers": [60], "twistLabel": "Defend or reject this quality:", "twist": ["patience", "courage", "self-discipline", "quick thinking", "teamwork", "modesty", "determination", "creativity", "strength", "commitment to hard work"], "deck": ["a chess player", "a street dancer", "an esports player", "a nurse", "a Bokator fighter", "a YouTuber", "a goalkeeper", "a tour guide", "a chef", "a mountain climber"]}, {"id": "u12-present", "short": "Presentation Order", "title": "Presentation Builder: Speaking from an Outline", "type": "order", "book": "Speaking: use an outline to support a presentation, page 142", "why": "Your speaking test is a 1 to 2 minute presentation from an outline. Learn the shape: preview, points with transitions, conclusion, questions.", "how": ["Each item is one part of a presentation about 'what it takes to be a good badminton player'. Put the words in order.", "Notice the transition words: First, Another, Finally, In conclusion.", "Then give the whole presentation to a partner in under 2 minutes."], "win": "Pairs: finish all five, then present without reading. The partner gives a thumbs up for eye contact.", "items": ["Today / I'd / like / to / talk / about / what / it / takes / to / be / a / good / badminton / player", "First, / you / need / quick / thinking / because / the / shuttle / moves / very / fast", "Another / important / quality / is / self-discipline, / so / you / train / every / day", "Finally, / a / good / player / stays / calm / when / he / or / she / loses / a / point", "In / conclusion, / you / need / speed, / discipline / and / calm / to / win / Any / questions"]}, {"id": "u12-interview", "short": "Interview Lab", "title": "Interview Lab: Good Questions for the PE Teacher", "type": "sort", "book": "Project: Interview with a Physical Education Teacher", "why": "Good interview questions get long, interesting answers. Learn to tell open questions from closed ones.", "how": ["Read each question.", "Open questions (How, Why, What...) get long answers. Closed questions get yes or no.", "Place the cards and press Check. Then turn two closed questions into open ones."], "win": "Groups: the best three open questions from your group go on your project interview sheet.", "cats": ["Open: gets a long answer", "Closed: gets yes or no"], "items": [["How did you become a PE teacher?", 0], ["What does it take to be good at basketball?", 0], ["Why do some students hate sports?", 0], ["What was the hardest moment in your sports life?", 0], ["How can a lazy student get in shape?", 0], ["Which quality is most important for an athlete, and why?", 0], ["Do you like football?", 1], ["Are you strong?", 1], ["Is sport important?", 1], ["Did you play sports as a child?", 1], ["Can you swim?", 1], ["Have you won a medal?", 1]]}, {"id": "u12-check", "short": "Quick Check", "title": "Unit 12 Quick Check", "type": "mcq", "book": "Review before Stop and Check: Unit Quiz", "why": "Check what you know before the unit quiz and the final exam.", "how": ["Do this alone.", "Review the pages where you made mistakes."], "win": "10 or more correct: you are ready.", "items": [{"q": "A person who trains a team:", "o": ["coach", "opponent", "champion"], "a": 0, "why": "Coach."}, {"q": "Your rival in a game:", "o": ["opponent", "role model", "interpreter"], "a": 0, "why": "Opponent."}, {"q": "'I'm tired,' she said. → She said that she ____ tired.", "o": ["is", "was", "will be"], "a": 1, "why": "Backshift: am/is → was."}, {"q": "'We will help,' they said. → They said that they ____ help.", "o": ["will", "would", "can"], "a": 1, "why": "Will → would."}, {"q": "The coach encouraged us ____ harder.", "o": ["train", "to train", "training"], "a": 1, "why": "Encourage + person + to + verb."}, {"q": "Which verb needs a person after it?", "o": ["say", "tell", "explain"], "a": 1, "why": "Tell someone that..."}, {"q": "She ____ me that the match was cancelled.", "o": ["said", "told", "explained"], "a": 1, "why": "Told + person."}, {"q": "Self-discipline means...", "o": ["making yourself do what you should", "protecting yourself", "thinking only about yourself"], "a": 0, "why": "Self-discipline."}, {"q": "When you scan a text, you...", "o": ["read every word slowly", "look quickly for specific information", "translate every word"], "a": 1, "why": "Scanning = looking for specific facts."}, {"q": "Which is a good way to start a presentation?", "o": ["Today I'd like to talk about...", "That's all.", "Any questions?"], "a": 0, "why": "Preview the topic first."}, {"q": "Which is an open question?", "o": ["Do you like tennis?", "Why do you like tennis?", "Is tennis hard?"], "a": 1, "why": "Why questions get long answers."}, {"q": "'Pride defeats man' means...", "o": ["thinking you are better than others makes you weak", "winning is everything", "pride makes you stronger"], "a": 0, "why": "Modesty helps you keep learning."}]}], "intro": "<h1>Unit 12: What&#x27;s Your Game?<\/h1><p>Choose an activity. Every activity tells you <b>why<\/b> you are doing it, <b>how<\/b> it works and <b>how to win<\/b>. Press <b>Teams<\/b> to keep team scores and <b>Board<\/b> to make the text bigger on the projector.<\/p><ul><li><a href=\"#u12-sports\">1. Team or Individual? Sports Sort<\/a><br><span class=\"muted\">Use with the Unit 12 opener, pages 132 to 133<\/span><\/li><li><a href=\"#u12-vocab\">2. Srey Mom&#x27;s Story: Vocabulary in Context<\/a><br><span class=\"muted\">Practice for Vocabulary, page 134<\/span><\/li><li><a href=\"#u12-self\">3. Self- Words: Which One Fits?<\/a><br><span class=\"muted\">Vocabulary: self- words, page 134<\/span><\/li><li><a href=\"#u12-patterns\">4. Reported Speech: Which Pattern?<\/a><br><span class=\"muted\">Practice for Grammar: Reported Speech, page 135<\/span><\/li><li><a href=\"#u12-report\">5. Report It! Direct to Reported Speech<\/a><br><span class=\"muted\">Grammar practice, page 135<\/span><\/li><li><a href=\"#u12-rumor\">6. Rumor Mill: Report What They Said<\/a><br><span class=\"muted\">Speaking with reported speech, pages 135 and 137<\/span><\/li><li><a href=\"#u12-abroad\">7. Playing Abroad: Predict the Interview<\/a><br><span class=\"muted\">Listening: interview with a professional basketball player in China, page 136<\/span><\/li><li><a href=\"#u12-bokator\">8. Scan Sprint: The Return of Bokator<\/a><br><span class=\"muted\">Reading skill practice for pages 138 to 139 (a new text)<\/span><\/li><li><a href=\"#u12-risk\">9. Would You Risk It? After the Spiderman Video<\/a><br><span class=\"muted\">Viewing: Alain Robert, &#x27;The French Spiderman&#x27;, page 140<\/span><\/li><li><a href=\"#u12-qualities\">10. What It Takes: Activities and Qualities<\/a><br><span class=\"muted\">Writing: Explain Important Qualities, page 141<\/span><\/li><li><a href=\"#u12-present\">11. Presentation Builder: Speaking from an Outline<\/a><br><span class=\"muted\">Speaking: use an outline to support a presentation, page 142<\/span><\/li><li><a href=\"#u12-interview\">12. Interview Lab: Good Questions for the PE Teacher<\/a><br><span class=\"muted\">Project: Interview with a Physical Education Teacher<\/span><\/li><li><a href=\"#u12-check\">13. Unit 12 Quick Check<\/a><br><span class=\"muted\">Review before Stop and Check: Unit Quiz<\/span><\/li><\/ul>"};</script>
+<script>/* Level 10 activity engine. DATA is injected before this script. */
+(function () {
+  "use strict";
+  var D = window.DATA;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var el = function (tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  };
+  var shuffle = function (a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  };
+  var norm = function (s) {
+    return String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[.,!?;:"]/g, "").replace(/\s+/g, " ").trim();
+  };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  var KEY = "aii-l10-" + D.id;
+
+  /* ---------- Team scoreboard ---------- */
+  var teams = null;
+  try { teams = JSON.parse(localStorage.getItem(KEY + "-teams")); } catch (e) { teams = null; }
+  function saveTeams() { try { localStorage.setItem(KEY + "-teams", JSON.stringify(teams)); } catch (e) {} }
+  function renderTeams() {
+    var box = $("#teams");
+    box.innerHTML = "";
+    if (!teams) { box.style.display = "none"; document.body.classList.remove("hasteams"); return; }
+    box.style.display = "flex"; document.body.classList.add("hasteams");
+    teams.forEach(function (t, i) {
+      var c = el("div", "team");
+      c.innerHTML = '<span class="tn">' + esc(t.n) + '</span><button class="tb" data-d="-1" aria-label="minus">-</button><span class="ts">' + t.s + '</span><button class="tb" data-d="1" aria-label="plus">+</button>';
+      c.querySelectorAll(".tb").forEach(function (b) {
+        b.onclick = function () { t.s += +b.dataset.d; saveTeams(); renderTeams(); };
+      });
+      box.appendChild(c);
+    });
+    var x = el("button", "tb tx", "Clear");
+    x.onclick = function () { if (teams) { teams.forEach(function (t) { t.s = 0; }); saveTeams(); renderTeams(); } };
+    box.appendChild(x);
+    var off = el("button", "tb tx", "Hide");
+    off.onclick = function () { teams = null; saveTeams(); renderTeams(); };
+    box.appendChild(off);
+  }
+  function setupTeams() {
+    var n = prompt("How many teams? (2 to 6)", "4");
+    n = parseInt(n, 10);
+    if (!(n >= 2 && n <= 6)) return;
+    teams = [];
+    for (var i = 0; i < n; i++) teams.push({ n: "Team " + String.fromCharCode(65 + i), s: 0 });
+    saveTeams(); renderTeams();
+  }
+
+  /* ---------- Timer ---------- */
+  var tInt = null;
+  function startTimer(sec) {
+    var t = $("#timer");
+    clearInterval(tInt);
+    var end = Date.now() + sec * 1000;
+    t.style.display = "inline-block";
+    t.classList.remove("over");
+    function tick() {
+      var left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      t.textContent = Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+      if (left <= 0) { clearInterval(tInt); t.classList.add("over"); t.textContent = "Time!"; }
+    }
+    tick(); tInt = setInterval(tick, 250);
+  }
+  function timerButtons(secs) {
+    var w = el("div", "timers");
+    (secs || [30, 60, 120]).forEach(function (s) {
+      var b = el("button", "btn ghost", s < 60 ? s + " s" : (s / 60) + " min");
+      b.onclick = function () { startTimer(s); };
+      w.appendChild(b);
+    });
+    return w;
+  }
+
+  /* ---------- Activity renderers ---------- */
+  var R = {};
+
+  R.mcq = function (a, box) {
+    var items = a.shuffle === false ? a.items : a.items;
+    var score = el("div", "score");
+    var right = 0, answered = 0;
+    function upd() { score.textContent = "Score: " + right + " / " + items.length + (answered < items.length ? "  (" + (items.length - answered) + " left)" : ""); }
+    items.forEach(function (it, qi) {
+      var d = el("div", "item");
+      d.appendChild(el("div", "q", "<b>" + (qi + 1) + ".</b> " + it.q));
+      var opts = el("div", "opts");
+      var fb = el("div", "fb");
+      var done = false;
+      it.o.forEach(function (o, oi) {
+        var b = el("button", "opt", esc(o));
+        b.onclick = function () {
+          if (done) return;
+          done = true; answered++;
+          if (oi === it.a) { b.classList.add("ok"); right++; fb.innerHTML = "<b>Correct.</b> " + (it.why || ""); fb.className = "fb ok"; }
+          else {
+            b.classList.add("no"); opts.children[it.a].classList.add("ok");
+            fb.innerHTML = "<b>Not quite.</b> " + (it.why || ""); fb.className = "fb no";
+          }
+          upd();
+        };
+        opts.appendChild(b);
+      });
+      d.appendChild(opts); d.appendChild(fb);
+      box.appendChild(d);
+    });
+    upd(); box.appendChild(score);
+    var r = el("button", "btn ghost", "Start again");
+    r.onclick = function () { renderActivity(a, box.parentNode, true); };
+    box.appendChild(r);
+  };
+
+  R.gap = function (a, box) {
+    if (a.bank) {
+      var bk = el("div", "bank");
+      shuffle(a.bank).forEach(function (w) { bk.appendChild(el("span", "chipw", esc(w))); });
+      box.appendChild(bk);
+    }
+    var inputs = [];
+    (a.items || [a.text]).forEach(function (txt, i) {
+      var p = el("div", a.items ? "item" : "passage");
+      var html = (a.items ? "<b>" + (i + 1) + ".</b> " : "") + txt.replace(/\[\[(.+?)\]\]/g, function (_, ans) {
+        return '<input type="text" class="inline" autocomplete="off" autocapitalize="off" spellcheck="false" data-a="' + esc(ans) + '">';
+      });
+      p.innerHTML = html;
+      p.querySelectorAll("input").forEach(function (x) { inputs.push(x); });
+      box.appendChild(p);
+    });
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var shw = el("button", "btn ghost", "Show answers");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0;
+      inputs.forEach(function (x) {
+        var alts = x.dataset.a.split("|").map(norm);
+        var good = alts.indexOf(norm(x.value)) >= 0;
+        x.classList.toggle("ok", good); x.classList.toggle("no", !good);
+        if (good) ok++;
+      });
+      res.textContent = ok + " / " + inputs.length + " correct";
+    };
+    shw.onclick = function () {
+      inputs.forEach(function (x) { if (!x.classList.contains("ok")) { x.value = x.dataset.a.split("|")[0]; x.classList.remove("no"); x.classList.add("shown"); } });
+    };
+    row.appendChild(chk); row.appendChild(shw); row.appendChild(res);
+    box.appendChild(row);
+  };
+
+  R.sort = function (a, box) {
+    var pool = el("div", "pool");
+    var bins = el("div", "bins");
+    var sel = null;
+    var tiles = [];
+    shuffle(a.items).forEach(function (it) {
+      var t = el("button", "tile", esc(it[0]));
+      t.dataset.c = it[1];
+      t.onclick = function (e) {
+        e.stopPropagation();
+        if (sel) sel.classList.remove("sel");
+        if (sel === t) { sel = null; return; }
+        sel = t; t.classList.add("sel");
+      };
+      tiles.push(t); pool.appendChild(t);
+    });
+    a.cats.forEach(function (c, ci) {
+      var b = el("div", "bin");
+      b.appendChild(el("div", "binh", esc(c)));
+      var body = el("div", "binb");
+      b.appendChild(body);
+      b.onclick = function (e) {
+        if (!sel) return;
+        sel.classList.remove("sel", "ok", "no");
+        sel.dataset.put = ci;
+        body.appendChild(sel); sel = null;
+      };
+      bins.appendChild(b);
+    });
+    pool.onclick = function (e) {
+      if (e.target === pool && sel) { sel.classList.remove("sel", "ok", "no"); delete sel.dataset.put; pool.appendChild(sel); sel = null; }
+    };
+    box.appendChild(el("div", "hint", "Tap a card, then tap the box where it belongs. Tap a placed card and then the grey area to move it back."));
+    box.appendChild(pool); box.appendChild(bins);
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0, placed = 0;
+      tiles.forEach(function (t) {
+        if (t.dataset.put == null) return;
+        placed++;
+        var good = String(t.dataset.put) === String(t.dataset.c);
+        t.classList.toggle("ok", good); t.classList.toggle("no", !good);
+        if (good) ok++;
+      });
+      res.textContent = ok + " / " + tiles.length + " correct" + (placed < tiles.length ? " (" + (tiles.length - placed) + " not placed)" : "");
+    };
+    var rs = el("button", "btn ghost", "Start again");
+    rs.onclick = function () { renderActivity(a, box.parentNode, true); };
+    row.appendChild(chk); row.appendChild(rs); row.appendChild(res);
+    box.appendChild(row);
+    if (a.note) box.appendChild(el("div", "fb", a.note));
+  };
+
+  R.order = function (a, box) {
+    a.items.forEach(function (it, i) {
+      var d = el("div", "item");
+      var words = it.split("/").map(function (w) { return w.trim(); });
+      var target = words.join(" ");
+      d.appendChild(el("div", "q", "<b>" + (i + 1) + ".</b> Build the sentence."));
+      var line = el("div", "line");
+      var pool = el("div", "pool small");
+      var fb = el("div", "fb");
+      function mk(w) {
+        var t = el("button", "tile", esc(w));
+        t.onclick = function () {
+          if (t.parentNode === pool) line.appendChild(t); else pool.appendChild(t);
+          fb.textContent = ""; fb.className = "fb";
+          line.classList.remove("ok", "no");
+        };
+        return t;
+      }
+      var sh = shuffle(words);
+      if (sh.join(" ") === target && words.length > 2) sh = sh.slice(1).concat(sh[0]);
+      sh.forEach(function (w) { pool.appendChild(mk(w)); });
+      var row = el("div", "row");
+      var chk = el("button", "btn", "Check");
+      chk.onclick = function () {
+        var got = Array.prototype.map.call(line.children, function (t) { return t.textContent; }).join(" ");
+        var good = norm(got) === norm(target);
+        line.classList.toggle("ok", good); line.classList.toggle("no", !good);
+        fb.innerHTML = good ? "<b>Correct.</b>" : (pool.children.length ? "Use every card." : "Not yet. Try moving some cards.");
+        fb.className = "fb " + (good ? "ok" : "no");
+      };
+      var shw = el("button", "btn ghost", "Show");
+      shw.onclick = function () { fb.innerHTML = "<b>Answer:</b> " + esc(target); fb.className = "fb"; };
+      row.appendChild(chk); row.appendChild(shw);
+      d.appendChild(line); d.appendChild(pool); d.appendChild(row); d.appendChild(fb);
+      box.appendChild(d);
+    });
+  };
+
+  R.match = function (a, box) {
+    var rights = a.pairs.map(function (p) { return p[1]; });
+    var opts = shuffle(rights);
+    var sels = [];
+    a.pairs.forEach(function (p, i) {
+      var d = el("div", "item mrow");
+      d.appendChild(el("div", "q", "<b>" + (i + 1) + ".</b> " + p[0]));
+      var s = el("select");
+      s.appendChild(el("option", null, "Choose..."));
+      opts.forEach(function (o) { var op = el("option", null, esc(o)); op.value = o; s.appendChild(op); });
+      s.dataset.a = p[1];
+      sels.push(s); d.appendChild(s); box.appendChild(d);
+    });
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0;
+      sels.forEach(function (s) { var g = s.value === s.dataset.a; s.classList.toggle("ok", g); s.classList.toggle("no", !g); if (g) ok++; });
+      res.textContent = ok + " / " + sels.length + " correct";
+    };
+    row.appendChild(chk); row.appendChild(res); box.appendChild(row);
+  };
+
+  /* hunt: tap target words inside a passage; targets marked {like this} */
+  R.hunt = function (a, box) {
+    var total = 0, found = 0;
+    var p = el("div", "passage hunt");
+    var stat = el("div", "score");
+    function upd() { stat.textContent = "Found: " + found + " / " + total; }
+    var html = a.text.replace(/\{(.+?)\}|([A-Za-z\u00C0-\u024F'\-]+)/g, function (m, tgt, w) {
+      if (tgt) { total++; return '<span class="w" data-t="1">' + esc(tgt) + "</span>"; }
+      return '<span class="w">' + esc(w) + "</span>";
+    });
+    p.innerHTML = html.replace(/\n\n/g, "<br><br>");
+    p.addEventListener("click", function (e) {
+      var w = e.target.closest(".w");
+      if (!w || w.classList.contains("hit") || w.classList.contains("miss")) return;
+      if (w.dataset.t) { w.classList.add("hit"); found++; upd(); if (found === total) { stat.textContent += "  All found."; } }
+      else { w.classList.add("miss"); setTimeout(function () { w.classList.remove("miss"); }, 700); }
+    });
+    var row = el("div", "row");
+    row.appendChild(timerButtons(a.timers || [60, 90, 120]));
+    var shw = el("button", "btn ghost", "Show all");
+    shw.onclick = function () { p.querySelectorAll('.w[data-t]').forEach(function (w) { w.classList.add("hit"); }); };
+    row.appendChild(shw);
+    box.appendChild(row); box.appendChild(stat); box.appendChild(p); upd();
+    if (a.after) R.outline({ fields: a.after }, box, true);
+  };
+
+  /* outline / organizer with free typing + keyword check */
+  R.outline = function (a, box) {
+    if (a.timers) box.appendChild(timerButtons(a.timers));
+    if (a.text) {
+      var p = el("div", "passage");
+      p.innerHTML = a.text.split(/\n\n/).map(function (x) { return "<p>" + x + "</p>"; }).join("");
+      box.appendChild(p);
+    }
+    var ins = [];
+    a.fields.forEach(function (f) {
+      if (f.h) { box.appendChild(el("div", "oh", esc(f.h))); return; }
+      var d = el("div", "orow");
+      d.appendChild(el("label", null, f.l));
+      var x = el("input"); x.type = "text"; x.setAttribute("autocomplete", "off");
+      x.dataset.k = f.k || ""; x.dataset.a = f.a || "";
+      d.appendChild(x); ins.push(x); box.appendChild(d);
+    });
+    var row = el("div", "row");
+    var chk = el("button", "btn", "Check");
+    var shw = el("button", "btn ghost", "Show model answers");
+    var res = el("span", "score");
+    chk.onclick = function () {
+      var ok = 0;
+      ins.forEach(function (x) {
+        var keys = x.dataset.k.split("|").filter(Boolean).map(norm);
+        var v = norm(x.value);
+        var g = keys.length ? keys.some(function (k) { return v.indexOf(k) >= 0; }) : v.length > 2;
+        x.classList.toggle("ok", g); x.classList.toggle("no", !g); if (g) ok++;
+      });
+      res.textContent = ok + " / " + ins.length + " look right";
+    };
+    shw.onclick = function () {
+      ins.forEach(function (x) { if (!x.classList.contains("ok")) { x.value = x.dataset.a; x.classList.remove("no"); x.classList.add("shown"); } });
+    };
+    row.appendChild(chk); row.appendChild(shw); row.appendChild(res); box.appendChild(row);
+  };
+
+  /* cards: random prompt deck with optional twist deck and timers */
+  R.cards = function (a, box) {
+    var deck = shuffle(a.deck), i = -1;
+    var card = el("div", "bigcard", '<span class="muted">Press <b>Draw a card</b> to start.</span>');
+    var row = el("div", "row");
+    var draw = el("button", "btn", "Draw a card");
+    var left = el("span", "score");
+    function upd() { left.textContent = (deck.length - i - 1) + " cards left"; }
+    draw.onclick = function () {
+      i++;
+      if (i >= deck.length) { deck = shuffle(a.deck); i = 0; }
+      var c = deck[i];
+      var tw = a.twist ? '<div class="twist">' + esc(a.twistLabel || "") + " <b>" + esc(a.twist[Math.floor(Math.random() * a.twist.length)]) + "</b></div>" : "";
+      card.innerHTML = '<div class="cnum">Card ' + (i + 1) + "</div>" + (typeof c === "string" ? c : c.t + (c.s ? '<div class="csub">' + c.s + "</div>" : "")) + tw;
+      upd();
+      if (a.autoTimer) startTimer(a.autoTimer);
+    };
+    row.appendChild(draw); row.appendChild(timerButtons(a.timers)); row.appendChild(left);
+    box.appendChild(row); box.appendChild(card); upd();
+  };
+
+  /* reveal rounds: several options, vote, then reveal */
+  R.reveal = function (a, box) {
+    a.rounds.forEach(function (r, ri) {
+      var d = el("div", "item");
+      d.appendChild(el("div", "q", "<b>Round " + (ri + 1) + ".</b> " + (r.q || a.ask || "")));
+      var opts = el("div", "stories");
+      r.o.forEach(function (o, oi) {
+        var s = el("div", "story", "<b>" + String.fromCharCode(65 + oi) + ".</b> " + o);
+        opts.appendChild(s);
+      });
+      d.appendChild(opts);
+      var fb = el("div", "fb");
+      var b = el("button", "btn", "Reveal");
+      b.onclick = function () {
+        opts.children[r.a].classList.add("pick");
+        fb.innerHTML = "<b>Answer: " + String.fromCharCode(65 + r.a) + ".</b> " + r.why; fb.className = "fb ok";
+      };
+      d.appendChild(b); d.appendChild(fb);
+      box.appendChild(d);
+    });
+  };
+
+  /* write: free writing with live checker */
+  R.write = function (a, box) {
+    var key = KEY + "-w-" + a.key;
+    var ta = el("textarea");
+    ta.rows = a.rows || 8;
+    ta.placeholder = a.ph || "Write here...";
+    try { ta.value = localStorage.getItem(key) || ""; } catch (e) {}
+    var info = el("div", "wcheck");
+    function check() {
+      try { localStorage.setItem(key, ta.value); } catch (e) {}
+      var v = " " + ta.value.toLowerCase().replace(/[\u2018\u2019]/g, "'") + " ";
+      var words = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+      var h = '<div class="wc ' + (words >= (a.min || 0) ? "ok" : "") + '">Words: ' + words + (a.min ? " / at least " + a.min : "") + "</div>";
+      (a.checks || []).forEach(function (c) {
+        var n = 0;
+        c.any.forEach(function (w) {
+          var re = new RegExp("(^|[^a-z])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[^a-z]|$)", "g");
+          var m = v.match(re); if (m) n += m.length;
+        });
+        var need = c.n || 1;
+        h += '<div class="wc ' + (n >= need ? "ok" : "") + '">' + esc(c.l) + ": " + Math.min(n, 99) + " / " + need + "</div>";
+      });
+      if (a.words) {
+        var used = a.words.filter(function (w) { return v.indexOf(w.toLowerCase()) >= 0; });
+        h += '<div class="wc ' + (used.length >= (a.wordsNeed || 3) ? "ok" : "") + '">Unit words used: ' + used.length + " / " + (a.wordsNeed || 3) + (used.length ? ' <span class="muted">(' + esc(used.join(", ")) + ")</span>" : "") + "</div>";
+      }
+      info.innerHTML = h;
+    }
+    ta.addEventListener("input", check);
+    box.appendChild(ta); box.appendChild(info);
+    if (a.words) {
+      var bk = el("div", "bank");
+      a.words.forEach(function (w) { bk.appendChild(el("span", "chipw", esc(w))); });
+      box.appendChild(el("div", "hint", "Unit words you can use:"));
+      box.appendChild(bk);
+    }
+    var clr = el("button", "btn ghost", "Clear my writing");
+    clr.onclick = function () { if (confirm("Delete your writing on this device?")) { ta.value = ""; check(); } };
+    box.appendChild(clr);
+    check();
+  };
+
+  /* poll: vote tally on the board (teacher taps) */
+  R.poll = function (a, box) {
+    a.items.forEach(function (it, i) {
+      var d = el("div", "item");
+      d.appendChild(el("div", "q", "<b>" + (i + 1) + ".</b> " + it.q));
+      var row = el("div", "pollrow");
+      it.o.forEach(function (o) {
+        var b = el("button", "opt", esc(o) + ' <span class="cnt">0</span>');
+        var n = 0;
+        b.onclick = function () { n++; b.querySelector(".cnt").textContent = n; };
+        b.oncontextmenu = function (e) { e.preventDefault(); n = Math.max(0, n - 1); b.querySelector(".cnt").textContent = n; };
+        row.appendChild(b);
+      });
+      d.appendChild(row);
+      if (it.f) d.appendChild(el("div", "fb", "<b>Follow-up:</b> " + it.f));
+      box.appendChild(d);
+    });
+  };
+
+  /* ---------- page ---------- */
+  function renderActivity(a, sec, again) {
+    var box = sec.querySelector(".abody");
+    box.innerHTML = "";
+    R[a.type](a, box);
+  }
+
+  function build() {
+    document.title = D.title;
+    $("#utitle").textContent = D.title;
+    $("#usub").textContent = D.sub;
+    var nav = $("#chips"), main = $("#main");
+    var intro = el("section", "intro");
+    intro.innerHTML = D.intro;
+    main.appendChild(intro);
+    D.acts.forEach(function (a, i) {
+      var c = el("button", "chip", (i + 1) + ". " + esc(a.short || a.title));
+      c.onclick = function () { location.hash = a.id; };
+      nav.appendChild(c);
+      var s = el("section", "act");
+      s.id = a.id;
+      s.innerHTML = '<h2><span class="anum">' + (i + 1) + "</span>" + esc(a.title) + "</h2>" +
+        (a.book ? '<div class="marks">' + esc(a.book) + "</div>" : "") +
+        '<div class="why"><b>Why:</b> ' + a.why + "</div>" +
+        '<div class="how"><b>How it works</b><ol>' + a.how.map(function (h) { return "<li>" + h + "</li>"; }).join("") + "</ol>" +
+        (a.win ? '<div class="win"><b>How to win:</b> ' + a.win + "</div>" : "") + "</div>";
+      var body = el("div", "abody");
+      s.appendChild(body);
+      main.appendChild(s);
+      R[a.type](a, body);
+    });
+    function show() {
+      var h = location.hash.slice(1);
+      var secs = main.querySelectorAll("section.act");
+      var any = false;
+      secs.forEach(function (s, i) {
+        var on = s.id === h;
+        s.style.display = on ? "block" : "none";
+        nav.children[i].classList.toggle("on", on);
+        if (on) { any = true; var c = nav.children[i]; nav.scrollLeft = c.offsetLeft - nav.clientWidth / 2 + c.offsetWidth / 2; }
+      });
+      intro.style.display = any ? "none" : "block";
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", show);
+    show();
+    $("#bigbtn").onclick = function () { document.body.classList.toggle("board"); };
+    $("#teambtn").onclick = function () { teams ? (teams = null, saveTeams(), renderTeams()) : setupTeams(); };
+    $("#timer").onclick = function () { clearInterval(tInt); this.style.display = "none"; };
+    renderTeams();
+  }
+  build();
+})();
+</script>
+</body></html>
